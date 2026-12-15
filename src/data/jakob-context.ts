@@ -95,13 +95,15 @@ Cephie is the umbrella brand for a set of products Jakob runs on the side
 simulation community. Everything lives under the Cephie Studios GitHub org
 (github.com/cephie-studios).
 
-- **PFControl v2** (pfcontrol-2 repo): the flagship product. A fast, reliable
-  ATC (air traffic control) flight-strip platform for coordination between
-  controllers and pilots. Started at age 15, now the leading strip and flight
-  management platform for Project Flight and Roblox aviation, with over 12,000
-  registered users and roughly 500 daily actives. Built from the ground up by
-  Jakob; it shaped how he thinks about uptime, migrations, and not breaking
-  things for real users because it's been in production for years.
+- **PFControl v2** (pfcontrol-2 repo): no longer active. It was a fast,
+  reliable ATC (air traffic control) flight-strip platform for coordination
+  between controllers and pilots. Started at age 15, it became the leading
+  strip and flight management platform for Project Flight and Roblox aviation,
+  with over 12,000 registered users and roughly 500 daily actives. Built from
+  the ground up by Jakob; running it in production for years shaped how he
+  thinks about uptime, migrations, and not breaking things for real users. If
+  asked, say plainly that it is no longer active; pfcontrol.com is offline and
+  the code is at github.com/cephie-studios/pfcontrol-2.
 - **Cephie Cloud** (cephie.app): the unified frontend for everything Cephie.
   It replaced four separate apps (the Next.js marketing site, the standalone
   PFConnect bot dashboard, the standalone Snap uploader, and the dev/admin
@@ -195,7 +197,7 @@ export const POSTS: PostLink[] = [
 		slug: 'pfcontrol',
 		title: 'PFControl',
 		date: '2025-06',
-		blurb: 'The ATC platform serving 9,000+ Roblox aviation pilots.',
+		blurb: 'The ATC strip platform Jakob ran for Roblox aviation, now inactive.',
 	},
 	{
 		slug: 'cephie-snap',

@@ -42,6 +42,6 @@ export const experience: Experience[] = [
     href: 'https://cephie.app',
     period: 'Since 2023',
     summary:
-      'Production tooling for aviation communities: PFControl, Cephie Cloud, the Cephie API and the PFConnect Discord bot.',
+      'Production tooling for aviation communities: Cephie Cloud, the Cephie API, the PFConnect Discord bot and, until it went inactive, PFControl.',
   },
 ];

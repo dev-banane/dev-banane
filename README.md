@@ -18,8 +18,8 @@ Full-stack developer. I build and ship web applications, APIs, and platforms tha
 
 ### Things I've built
 
-**[PFControl v2](https://pfcontrol.com)**  
-The main product I run. It's the leading ATC strip and flight management platform for Project Flight and Roblox aviation. Controllers and pilots get real-time coordination and a modern, fast interface. I built it from the ground up and it has grown to over 9,000 registered users.
+**[PFControl v2](https://github.com/cephie-studios/pfcontrol-2)**  
+An ATC strip and flight management platform for Project Flight and Roblox aviation that I built from the ground up. It gave controllers and pilots real-time coordination and grew to over 12,000 registered users. It's no longer active, but the code is on GitHub.
 
 **[Cephie Cloud](https://cephie.app)**  
 One sign-in for every Cephie product. It merges what used to be four separate apps (the marketing site, the PFConnect bot dashboard, Snap image hosting, and the developer and admin dashboards) into a single Vite + React + shadcn/ui app with a Go server. Configure the PFConnect Bot under Server Setup, manage your images under Media, and get API keys under Developers.

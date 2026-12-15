@@ -10,10 +10,9 @@ import Footer from '../components/Footer.astro'
 import { socials, experience, CHAT_ENABLED } from '../data/site'
 import { featuredProjects } from '../data/projects'
 import { fetchPostList } from '../lib/posts'
-import { getPFControlStats, formatFloor } from '../lib/pfcontrol-stats'
 import { env } from 'cloudflare:workers'
 
-const [posts, pfStats] = await Promise.all([fetchPostList(env.MEDIA), getPFControlStats()])
+const posts = await fetchPostList(env.MEDIA)
 const HOMEPAGE_POSTS = 5
 const visiblePosts = posts.slice(0, HOMEPAGE_POSTS)
 const remainingPosts = posts.length - visiblePosts.length
@@ -43,7 +42,7 @@ function formatDate(iso: string) {
 
 <Layout
 	title="Jakob Pütz · Full-stack developer"
-	description="Jakob Pütz (Jakob Puetz, devjakob), 17-year-old full-stack developer from Aachen, Germany. Creator of PFControl, building Weavay and Petal. TypeScript, React, Next.js, Postgres, Cloudflare."
+	description="Jakob Pütz (Jakob Puetz, devjakob), 17-year-old full-stack developer from Aachen, Germany. Building Weavay and Petal, previously created PFControl. TypeScript, React, Next.js, Postgres, Cloudflare."
 	schema={workSchema}
 >
 	<main class="page">
@@ -72,12 +71,12 @@ function formatDate(iso: string) {
 
 				<div class="prose" data-enter style="--d:1">
 					<p>
-						I build and ship products people actually use. I started <a
+						I build and ship products people actually use. At 15 I started <a
 							href="/work/pfcontrol"
 							class="link"
 							data-astro-prefetch>PFControl</a
-						>, a flight-strip platform for virtual air traffic controllers, at 15. Today
-						it has {formatFloor(pfStats.registeredUsers)} registered users and around 500 daily actives.
+						>, a flight-strip platform for virtual air traffic controllers. It grew to
+						12,000+ registered users and around 500 daily actives. It's no longer active.
 					</p>
 					<p>
 						Right now I'm building <a href="/work/weavay" class="link" data-astro-prefetch

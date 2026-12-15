@@ -11,7 +11,6 @@ import Uptime from '../../components/Uptime.astro'
 import Footer from '../../components/Footer.astro'
 import TechStack from '../../components/TechStack.astro'
 import { projects, type Project } from '../../data/projects'
-import { getPFControlStats, formatFloor } from '../../lib/pfcontrol-stats'
 
 export function getStaticPaths() {
 	return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))
@@ -19,16 +18,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props as { project: Project }
 
-let highlights = project.highlights
-if (project.slug === 'pfcontrol') {
-	const stats = await getPFControlStats()
-	highlights = [
-		{ label: 'Registered users', value: formatFloor(stats.registeredUsers) },
-		{ label: 'Flights logged, last 30 days', value: formatFloor(stats.flightsLogged30d) },
-		{ label: 'Sessions, last 30 days', value: formatFloor(stats.sessionsCreated30d, 100) },
-		{ label: 'Daily active users', value: '~500' },
-	]
-}
+const highlights = project.highlights
 
 const canonical = `https://devjakob.com/work/${project.slug}`
 const description = `${project.title}. ${project.tagline} Built by Jakob Pütz.`
