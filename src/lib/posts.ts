@@ -52,6 +52,7 @@ export type PostMeta = {
   slug: string;
   title: string;
   date: string;
+  excerpt: string;
 };
 
 export type PostContent = {
@@ -193,11 +194,38 @@ function sortPosts(posts: PostMeta[]): PostMeta[] {
   return [...posts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
-function metaFromFrontmatter(slug: string, meta: Record<string, string>): PostMeta {
+const EXCERPT_MAX = 160;
+
+function excerptFromMarkdown(body: string): string {
+  const block = body
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .find((part) => part && !/^(!\[|>|#|<|```|\||[-*+]\s|\d+\.\s|---)/.test(part));
+  if (!block) return '';
+
+  const text = block
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]|__/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  let excerpt = '';
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const next = excerpt ? `${excerpt} ${sentence}` : sentence;
+    if (next.length > EXCERPT_MAX) break;
+    excerpt = next;
+  }
+  if (excerpt) return excerpt;
+  return `${text.slice(0, EXCERPT_MAX).replace(/[\s,;:.]+\S*$/, '')}…`;
+}
+
+function metaFromFrontmatter(slug: string, meta: Record<string, string>, body: string): PostMeta {
   return {
     slug,
     title: meta.title ?? slug,
     date: meta.date ?? '',
+    excerpt: excerptFromMarkdown(body),
   };
 }
 
@@ -250,7 +278,8 @@ async function readPostMeta(
     raw = await object.text();
   }
 
-  return metaFromFrontmatter(slug, parseFrontmatter(raw).meta);
+  const { meta, body } = parseFrontmatter(raw);
+  return metaFromFrontmatter(slug, meta, body);
 }
 
 export async function fetchPostList(bucket?: R2Bucket): Promise<PostMeta[]> {
@@ -258,7 +287,7 @@ export async function fetchPostList(bucket?: R2Bucket): Promise<PostMeta[]> {
 
   const prefix = `${POSTS_PATH}/`;
 
-  const posts = await readThrough<PostMeta[]>('posts:list', async () => {
+  const posts = await readThrough<PostMeta[]>('posts:list:r2', async () => {
     const keys = await listPostKeys(bucket, prefix);
     const metas = await Promise.all(keys.map((key) => readPostMeta(bucket, key, prefix)));
     return sortPosts(metas.filter((meta): meta is PostMeta => meta !== null));

@@ -4,65 +4,32 @@ import Landscape from '../components/Landscape.astro'
 import TopBar from '../components/TopBar.astro'
 import Footer from '../components/Footer.astro'
 import Uptime from '../components/Uptime.astro'
-import { monitors } from '../data/projects'
 
 const canonical = 'https://devjakob.com/uptime'
 const description =
-	'Live uptime and response times for the projects Jakob Pütz runs, checked every 30 seconds with 90 days of history.'
+	'Live uptime and response times for the projects Jakob Pütz runs, checked every 5 minutes with 90 days of history.'
 ---
 
 <Layout title="Uptime · Jakob Pütz" description={description} canonical={canonical}>
-	<Landscape scene="evening" size="short" />
-	<TopBar width="48rem" />
+	<div class="frame frame--evening">
+		<div class="frame__col">
+			<Landscape scene="evening" size="short" />
+			<TopBar framed />
 
-	<div class="page">
-		<div class="inner">
-			<h1 class="page-title" data-enter style="--d:0">Uptime</h1>
-			<p class="subtitle" data-enter style="--d:1">
-				Every project is probed every 5 minutes from Cloudflare's edge. Bars show the
-				last 90 days, one cell per day.
-			</p>
+			<main class="band">
+				<h1 class="band__label">Uptime</h1>
+				<div class="services">
+					<Uptime />
+				</div>
+			</main>
 
-			<div data-enter style="--d:2">
-				<Uptime heading="All services" variant="full" />
-			</div>
-
-			<p class="note" data-enter style="--d:3">
-				{monitors.length} services monitored. A day counts as degraded below 99.5%
-				and down below 95%.
-			</p>
+			<Footer framed />
 		</div>
 	</div>
-
-	<Footer width="48rem" />
 </Layout>
 
 <style>
-	.page {
-		min-height: 60vh;
-		padding: 2rem 1.5rem 5rem;
-	}
-
-	.inner {
-		width: 100%;
-		max-width: 48rem;
-		margin: 0 auto;
-	}
-
-
-	.subtitle {
-		margin-top: 0.9rem;
-		max-width: 36rem;
-		font-size: 1.0625rem;
-		line-height: 1.6;
-		color: var(--fg-muted);
-	}
-
-	.note {
-		margin-top: 3rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border);
-		font-size: 0.8125rem;
-		color: var(--fg-dim);
+	.services {
+		padding: 1.5rem var(--pad) 1.75rem;
 	}
 </style>

@@ -15,7 +15,7 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-r
 function formatDate(iso: string) {
 	return new Date(iso).toLocaleDateString('en-US', {
 		year: 'numeric',
-		month: 'long',
+		month: 'short',
 		day: 'numeric',
 	})
 }
@@ -47,103 +47,105 @@ const blogSchema = {
 	canonical="https://devjakob.com/posts"
 	schema={blogSchema}
 >
-	<Landscape scene="coast" size="short" />
-	<TopBar width="48rem" />
+	<div class="frame frame--coast">
+		<div class="frame__col">
+			<Landscape scene="coast" size="short" />
+			<TopBar framed />
 
-	<div class="page">
-		<div class="inner">
-			<h1 class="page-title" data-enter style="--d:0">Writing</h1>
-			<p class="subtitle" data-enter style="--d:1">
-				Articles and project write-ups, everything I've published so far.
-			</p>
+			<main class="band">
+				<h1 class="band__label">Writing</h1>
+				{
+					posts.length === 0 ? (
+						<p class="empty">Nothing published yet.</p>
+					) : (
+						<ul class="posts">
+							{posts.map((p) => (
+								<li>
+									<a href={`/posts/${p.slug}`} class="post" data-astro-prefetch>
+										<span class="post__title">{p.title}</span>
+										{p.date && (
+											<time class="post__date" datetime={p.date}>
+												{formatDate(p.date)}
+											</time>
+										)}
+										{p.excerpt && <span class="post__excerpt">{p.excerpt}</span>}
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</main>
 
-			{
-				posts.length === 0 ? (
-					<p class="empty">Nothing published yet.</p>
-				) : (
-					<ul class="post-list">
-						{posts.map((p, i) => (
-							<li data-enter style={`--d:${i + 2}`}>
-								<a href={`/posts/${p.slug}`} class="post-link" data-astro-prefetch>
-									<span class="post-title">{p.title}</span>
-									<span class="post-date">{p.date ? formatDate(p.date) : ''}</span>
-								</a>
-							</li>
-						))}
-					</ul>
-				)
-			}
+			<Footer framed />
 		</div>
 	</div>
-
-	<Footer width="48rem" />
 </Layout>
 
 <style>
-	.page {
-		min-height: 60vh;
-		padding: 2rem 1.5rem 5rem;
-	}
-
-	.inner {
-		width: 100%;
-		max-width: 48rem;
-		margin: 0 auto;
-	}
-
-
-	.subtitle {
-		margin-top: 0.9rem;
-		max-width: 36rem;
-		font-size: 1.0625rem;
-		line-height: 1.6;
-		color: var(--fg-muted);
-	}
-
 	.empty {
-		margin-top: 2.5rem;
+		padding: 1.5rem var(--pad);
 		font-size: 0.9375rem;
-		color: var(--fg-dim);
-	}
-
-	.post-list {
-		margin-top: 2.5rem;
-		list-style: none;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-	}
-
-	.post-link {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1.5rem;
-		padding: 0.55rem 0;
-	}
-
-	.post-title {
-		font-size: 1rem;
-		font-weight: 500;
-		color: var(--fg);
-		text-decoration: underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--dur-fast) var(--ease-out);
-	}
-
-	.post-link:hover .post-title {
-		text-decoration-color: var(--fg-dim);
-	}
-
-	.post-date {
-		font-size: 0.875rem;
-		color: var(--fg-dim);
-		white-space: nowrap;
-		flex-shrink: 0;
-		transition: color var(--dur-fast) var(--ease-out);
-	}
-
-	.post-link:hover .post-date {
 		color: var(--fg-muted);
+	}
+
+	.posts {
+		list-style: none;
+		margin: 0;
+		padding: 0.625rem 0;
+	}
+
+	.post {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0.25rem 2rem;
+		padding: 1rem var(--pad);
+		transition: background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.post:hover,
+	.post:focus-visible {
+		background-color: var(--cell-hover);
+	}
+
+	.post:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.post__title {
+		font-size: 1.125rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.4;
+		color: var(--fg);
+		text-wrap: balance;
+	}
+
+	.post__excerpt {
+		grid-column: 1;
+		max-width: 32rem;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+		color: var(--fg-muted);
+		text-wrap: pretty;
+	}
+
+	.post__date {
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--fg-dim);
+	}
+
+	@media (max-width: 640px) {
+		.post {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.post__date {
+			grid-row: 3;
+			margin-top: 0.15rem;
+		}
 	}
 </style>

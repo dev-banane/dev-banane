@@ -2,7 +2,6 @@
 
 @theme {
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
-  --font-title: "Gwendolyn", "Segoe Script", "Snell Roundhand", cursive;
 }
 
 :root {
@@ -246,16 +245,31 @@
     --half: 24rem;
     --line: color-mix(in srgb, var(--fg) 9%, transparent);
     --cell-hover: color-mix(in srgb, var(--fg) 3.5%, transparent);
-    --rail-top: #c2603f;
-    --rail-rest: color-mix(in srgb, var(--fg) 11%, var(--bg));
+    --rail-edge: color-mix(in srgb, var(--fg) 22%, transparent);
+    --tint: #c2603f;
     position: relative;
     min-height: 100vh;
     overflow-x: clip;
   }
 
   [data-theme="light"] .frame {
-    --rail-top: #6fb3b0;
-    --rail-rest: color-mix(in srgb, var(--fg) 13%, var(--bg));
+    --tint: #6fb3b0;
+  }
+
+  .frame--coast {
+    --tint: #c4566a;
+  }
+
+  [data-theme="light"] .frame--coast {
+    --tint: #eb9a86;
+  }
+
+  .frame--evening {
+    --tint: #2d6c86;
+  }
+
+  [data-theme="light"] .frame--evening {
+    --tint: #86b4d3;
   }
 
   .frame::before,
@@ -265,33 +279,68 @@
     top: 0;
     bottom: 0;
     width: var(--rail);
-    background: linear-gradient(var(--rail-top), var(--rail-rest) 60rem);
-    mask: url("/assets/rail.svg") right top / 48px 24px repeat-y;
+    background:
+      repeating-linear-gradient(var(--rail-edge) 0 6px, transparent 0 14px) var(--edge) / 1px 100% no-repeat,
+      repeating-linear-gradient(315deg, var(--line) 0 1px, transparent 0 50%) 0 0 / 8px 8px fixed;
     pointer-events: none;
   }
 
   .frame::before {
+    --edge: left;
     left: max(0px, calc(50% - var(--half) - var(--rail)));
   }
 
   .frame::after {
+    --edge: right;
     right: max(0px, calc(50% - var(--half) - var(--rail)));
-    transform: scaleX(-1);
   }
 
   .frame__col {
     width: min(100% - 2 * var(--rail), 2 * var(--half));
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0 auto;
     border-inline: 1px solid var(--line);
   }
 
-  .band {
-    border-top: 1px solid var(--line);
+  .frame__col > footer {
+    margin-top: auto;
   }
 
-  .band:has(> .band__label) {
-    margin-top: 3.5rem;
-    border-top: 0;
+  .band {
+    position: relative;
+  }
+
+  .band::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 calc(50% - 50vw) auto;
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
+
+  .band::after {
+    --mark: linear-gradient(var(--fg-muted) 0 0);
+    --clear: linear-gradient(var(--bg) 0 0);
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: -10px -11px auto;
+    height: 21px;
+    background:
+      var(--mark) 4px 10px / 13px 1px,
+      var(--mark) 10px 4px / 1px 13px,
+      var(--mark) calc(100% - 4px) 10px / 13px 1px,
+      var(--mark) calc(100% - 10px) 4px / 1px 13px,
+      var(--clear) 0 10px / 21px 1px,
+      var(--clear) 10px 0 / 1px 21px,
+      var(--clear) 100% 10px / 21px 1px,
+      var(--clear) calc(100% - 10px) 0 / 1px 21px;
+    background-repeat: no-repeat;
+    pointer-events: none;
   }
 
   .band__label {
@@ -299,10 +348,9 @@
     isolation: isolate;
     padding: 1.25rem var(--pad);
     border-bottom: 1px solid var(--line);
-    font-family: var(--font-title);
-    font-size: 2.75rem;
-    font-weight: 700;
-    letter-spacing: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
     line-height: 2rem;
     color: var(--fg);
   }
@@ -311,8 +359,8 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0;
-    background: linear-gradient(to left, var(--rail-top), var(--bg) 66%);
+    inset: 12px 0 0;
+    background: linear-gradient(to left, var(--tint), var(--bg) 66%);
     mask: url("/assets/title.svg") right bottom / 600px 72px no-repeat;
     pointer-events: none;
   }
@@ -324,8 +372,18 @@
     }
 
     .frame {
-      --rail: 0.75rem;
-      --pad: 1.125rem;
+      --rail: 0px;
+      --pad: 1.25rem;
+    }
+
+    .frame::before,
+    .frame::after,
+    .band::after {
+      display: none;
+    }
+
+    .frame__col {
+      border-inline: 0;
     }
   }
 

@@ -116,8 +116,6 @@ function formatDate(iso: string) {
 					</div>
 				</section>
 
-				<WorkShowcase />
-
 				<section class="band" aria-labelledby="experience-heading">
 					<h2 class="band__label" id="experience-heading">Experience</h2>
 					<ul class="rows">
@@ -148,6 +146,8 @@ function formatDate(iso: string) {
 						}
 					</ul>
 				</section>
+
+				<WorkShowcase />
 
 				<section class="band" aria-labelledby="writing-heading">
 					<h2 class="band__label" id="writing-heading">Writing</h2>
@@ -214,7 +214,7 @@ function formatDate(iso: string) {
 	.intro__text {
 		display: grid;
 		gap: 0.75rem;
-		padding: 0 var(--pad);
+		padding: 0 var(--pad) 1.75rem;
 	}
 
 	.intro__text p {
@@ -261,7 +261,7 @@ function formatDate(iso: string) {
 	.rows {
 		list-style: none;
 		margin: 0;
-		padding: 0.625rem 0 0;
+		padding: 0.625rem 0;
 	}
 
 	.row {

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css'
 import { ClientRouter } from 'astro:transitions'
-import ContactModal from '../components/ContactModal.astro'
 
 interface Props {
 	title?: string
@@ -103,7 +102,7 @@ const personSchema = {
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Gwendolyn:wght@700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap"
 			rel="stylesheet"
 		/>
 		<ClientRouter />
@@ -112,7 +111,6 @@ const personSchema = {
 	</head>
 	<body>
 		<slot />
-		<ContactModal />
 
 		<script>
 			let revealObserver: IntersectionObserver | null = null
@@ -168,78 +166,12 @@ const personSchema = {
 
 			document.addEventListener('astro:page-load', initReveal)
 
-			// Assembled at runtime so the address never sits in the HTML for scrapers.
 			const ADDRESS = `${'me'}@${'devjakob.com'}`
 
 			document.addEventListener('astro:page-load', () => {
-				// Real mailto for middle-click, "copy link" and anyone without the modal.
 				document
 					.querySelectorAll<HTMLAnchorElement>('a[data-contact-link]')
 					.forEach((link) => (link.href = `mailto:${ADDRESS}`))
-				const address = document.querySelector('[data-compose-address]')
-				if (address) address.textContent = ADDRESS
-			})
-
-			function composeDialog() {
-				return document.getElementById('contact-modal') as HTMLDialogElement | null
-			}
-
-			// Delegated on document: page swaps replace <body>, the listeners survive.
-			document.addEventListener('click', (event) => {
-				const target = event.target as Element | null
-				if (!target?.closest) return
-				const dialog = composeDialog()
-
-				const link = target.closest('a[data-contact-link]')
-				if (link) {
-					const e = event as MouseEvent
-					if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-					if (!dialog || typeof dialog.showModal !== 'function') return
-					event.preventDefault()
-					dialog.showModal()
-					const empty = [...dialog.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-						'input, textarea'
-					)].find((field) => !field.value)
-					;(empty ?? dialog.querySelector('textarea'))?.focus()
-					return
-				}
-
-				if (!dialog?.open) return
-				if (target === dialog || target.closest('[data-compose-close]')) {
-					dialog.close()
-					return
-				}
-
-				const copy = target.closest('[data-compose-copy]')
-				if (copy) {
-					const label = copy.querySelector('[data-compose-copy-label]')
-					navigator.clipboard
-						?.writeText(ADDRESS)
-						.then(() => {
-							if (!label) return
-							label.textContent = 'Copied!'
-							window.setTimeout(() => (label.textContent = 'Copy address'), 1500)
-						})
-						.catch(() => {})
-				}
-			})
-
-			document.addEventListener('submit', (event) => {
-				const form = event.target as HTMLFormElement | null
-				if (form?.id !== 'compose-form') return
-				event.preventDefault()
-				const data = new FormData(form)
-				const from = String(data.get('from') ?? '').trim()
-				const subject = String(data.get('subject') ?? '').trim() || 'Hello from devjakob.com'
-				let body = String(data.get('message') ?? '').trim()
-				if (from) body += `\n\n${from}`
-				window.location.href =
-					`mailto:${ADDRESS}?subject=${encodeURIComponent(subject)}` +
-					`&body=${encodeURIComponent(body)}`
-				window.setTimeout(() => {
-					composeDialog()?.close()
-					form.reset()
-				}, 400)
 			})
 		</script>
 

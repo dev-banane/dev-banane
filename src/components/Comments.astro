@@ -21,7 +21,7 @@ const MAX_TEXTAREA_PX = 240
 ---
 
 <section
-	class="comments"
+	class="comments band"
 	data-slug={slug}
 	data-turnstile-enabled={String(turnstileEnabled)}
 	data-site-key={siteKey ?? ''}
@@ -29,218 +29,208 @@ const MAX_TEXTAREA_PX = 240
 	data-max-textarea={String(MAX_TEXTAREA_PX)}
 	data-initial-limit={String(INITIAL_COMMENT_LIMIT)}
 >
-	<div class="comments-header">
-		<h2 class="section-title">Comments</h2>
-		<button
-			id="comments-toggle"
-			class="btn btn--sm btn--icon toggle-btn"
-			aria-expanded="false"
-			aria-label="Add a comment"
-		>
+	<h2 class="band__label">Comments</h2>
+
+	<div class="comments__body">
+		<button id="comments-toggle" class="btn btn--sm toggle-btn" aria-expanded="false">
 			<Icon name="plus-sign" class="plus-icon" size={14} />
+			Write a comment
+		</button>
+
+		<div id="form-wrapper" class="form-wrapper">
+			<div class="form-inner">
+				<form id="comment-form" class="comment-form">
+					<div id="auth-form">
+						<div id="auth-user-header" class="auth-user-header" hidden>
+							<img
+								id="auth-user-avatar"
+								class="auth-user-avatar"
+								alt=""
+								width="24"
+								height="24"
+							/>
+							<span id="auth-user-label" class="auth-user-label"></span>
+						</div>
+
+						<div class="form-anonymous">
+							<div class="name-row">
+								<input
+									name="name"
+									type="text"
+									required
+									maxlength="40"
+									placeholder="Your name"
+									class="line-input line-input--name"
+									autocomplete="name"
+									tabindex="-1"
+								/>
+								<button
+									type="button"
+									id="avatar-btn"
+									class="avatar-btn"
+									aria-label="Upload avatar"
+									tabindex="-1"
+								>
+									<img id="avatar-preview" class="avatar-preview" alt="" hidden />
+									<span
+										id="avatar-placeholder"
+										class="avatar-placeholder"
+										aria-hidden="true"
+									>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										>
+											<path
+												d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"
+											></path>
+											<circle cx="12" cy="13" r="3"></circle>
+										</svg>
+									</span>
+								</button>
+								<input
+									id="avatar-input"
+									type="file"
+									accept="image/jpeg,image/png,image/webp,image/gif"
+									hidden
+								/>
+							</div>
+
+							<div class="social-row">
+								<label class="social-field">
+									<span class="social-input-wrap">
+										<span class="social-prefix" aria-hidden="true">
+											<Icon name="github-01" size={16} />
+										</span>
+										<input
+											name="github"
+											type="text"
+											maxlength="80"
+											placeholder="dev-banane"
+											class="line-input line-input--social"
+											autocomplete="off"
+											tabindex="-1"
+										/>
+									</span>
+								</label>
+								<label class="social-field">
+									<span class="social-input-wrap">
+										<span class="social-prefix" aria-hidden="true">
+											<Icon name="new-twitter" size={16} />
+										</span>
+										<input
+											name="twitter"
+											type="text"
+											maxlength="80"
+											placeholder="devbanane"
+											class="line-input line-input--social"
+											autocomplete="off"
+											tabindex="-1"
+										/>
+									</span>
+								</label>
+							</div>
+						</div>
+
+						<div class="textarea-wrap">
+							<textarea
+								id="comment-body"
+								name="message"
+								required
+								maxlength={maxLen}
+								placeholder="Say something nice…"
+								class="line-input line-input--area"
+								tabindex="-1"></textarea>
+							<span id="comment-counter" class="char-counter" aria-live="polite"></span>
+						</div>
+
+						<div class="comment-actions">
+							<button type="submit" class="btn btn--primary btn--sm" tabindex="-1">Post</button>
+							<span id="comment-status" class="comment-status" aria-live="polite"></span>
+						</div>
+
+						{turnstileEnabled && <div id="comment-turnstile" class="turnstile-slot" />}
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<ul id="comment-list" class="comment-list">
+			{
+				comments.length === 0 ? (
+					<li class="comment-empty">No comments yet, be the first.</li>
+				) : (
+					comments.map((c) => (
+						<li class="comment-item" data-id={c.id}>
+							<div class="comment-head">
+								{c.avatarUrl ? (
+									<img
+										src={c.avatarUrl}
+										alt=""
+										class="comment-avatar"
+										width="24"
+										height="24"
+									/>
+								) : (
+									<span
+										class="comment-avatar comment-avatar--empty"
+										aria-hidden="true"
+									>
+										{initials(c.name)}
+									</span>
+								)}
+								<div class="comment-meta">
+									<span class="comment-author">{c.name}</span>
+									<span class="comment-time" data-time={c.createdAt}>
+										{timeAgo(c.createdAt)}
+									</span>
+								</div>
+								{(c.github || c.twitter) && (
+									<span class="comment-socials">
+										{c.github && (
+											<a
+												href={`https://github.com/${c.github}`}
+												class="comment-social"
+												target="_blank"
+												rel="noopener noreferrer"
+												aria-label="GitHub profile"
+											>
+												<Icon name="github-01" size={16} />
+											</a>
+										)}
+										{c.twitter && (
+											<a
+												href={`https://x.com/${c.twitter}`}
+												class="comment-social"
+												target="_blank"
+												rel="noopener noreferrer"
+												aria-label="X profile"
+											>
+												<Icon name="new-twitter" size={16} />
+											</a>
+										)}
+									</span>
+								)}
+							</div>
+							<p class="comment-body">{c.body}</p>
+						</li>
+					))
+				)
+			}
+		</ul>
+		<button type="button" id="comments-expand" class="comments-expand" hidden={hiddenCount === 0}>
+			{hiddenCount === 1 ? 'Show 1 more comment' : `Show ${hiddenCount} more comments`}
 		</button>
 	</div>
-
-	<div id="form-wrapper" class="form-wrapper">
-		<div class="form-inner">
-			<form id="comment-form" class="comment-form">
-				<div id="auth-form">
-					<div id="auth-user-header" class="auth-user-header" hidden>
-						<img
-							id="auth-user-avatar"
-							class="auth-user-avatar"
-							alt=""
-							width="24"
-							height="24"
-						/>
-						<span id="auth-user-label" class="auth-user-label"></span>
-					</div>
-
-					<div class="form-anonymous">
-						<div class="name-row">
-							<input
-								name="name"
-								type="text"
-								required
-								maxlength="40"
-								placeholder="Your name"
-								class="line-input line-input--name"
-								autocomplete="name"
-								tabindex="-1"
-							/>
-							<button
-								type="button"
-								id="avatar-btn"
-								class="avatar-btn"
-								aria-label="Upload avatar"
-								tabindex="-1"
-							>
-								<img id="avatar-preview" class="avatar-preview" alt="" hidden />
-								<span
-									id="avatar-placeholder"
-									class="avatar-placeholder"
-									aria-hidden="true"
-								>
-									<svg
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.75"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									>
-										<path
-											d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"
-										></path>
-										<circle cx="12" cy="13" r="3"></circle>
-									</svg>
-								</span>
-							</button>
-							<input
-								id="avatar-input"
-								type="file"
-								accept="image/jpeg,image/png,image/webp,image/gif"
-								hidden
-							/>
-						</div>
-
-						<div class="social-row">
-							<label class="social-field">
-								<span class="social-input-wrap">
-									<span class="social-prefix" aria-hidden="true">
-										<Icon name="github-01" size={16} />
-									</span>
-									<input
-										name="github"
-										type="text"
-										maxlength="80"
-										placeholder="dev-banane"
-										class="line-input line-input--social"
-										autocomplete="off"
-										tabindex="-1"
-									/>
-								</span>
-							</label>
-							<label class="social-field">
-								<span class="social-input-wrap">
-									<span class="social-prefix" aria-hidden="true">
-										<Icon name="new-twitter" size={16} />
-									</span>
-									<input
-										name="twitter"
-										type="text"
-										maxlength="80"
-										placeholder="devbanane"
-										class="line-input line-input--social"
-										autocomplete="off"
-										tabindex="-1"
-									/>
-								</span>
-							</label>
-						</div>
-					</div>
-
-					<div class="textarea-wrap">
-						<textarea
-							id="comment-body"
-							name="message"
-							required
-							maxlength={maxLen}
-							placeholder="Say something nice…"
-							class="line-input line-input--area"
-							tabindex="-1"></textarea>
-						<span id="comment-counter" class="char-counter" aria-live="polite"></span>
-					</div>
-
-					<div class="comment-actions">
-						<button type="submit" class="btn btn--primary btn--sm" tabindex="-1">Post</button>
-						<span id="comment-status" class="comment-status" aria-live="polite"></span>
-					</div>
-
-					{turnstileEnabled && <div id="comment-turnstile" class="turnstile-slot" />}
-				</div>
-			</form>
-		</div>
-	</div>
-
-	<ul id="comment-list" class="comment-list">
-		{
-			comments.length === 0 ? (
-				<li class="comment-empty">No comments yet, be the first.</li>
-			) : (
-				comments.map((c) => (
-					<li class="comment-item" data-id={c.id}>
-						<div class="comment-head">
-							{c.avatarUrl ? (
-								<img
-									src={c.avatarUrl}
-									alt=""
-									class="comment-avatar"
-									width="24"
-									height="24"
-								/>
-							) : (
-								<span
-									class="comment-avatar comment-avatar--empty"
-									aria-hidden="true"
-								>
-									{initials(c.name)}
-								</span>
-							)}
-							<div class="comment-meta">
-								<span class="comment-author">{c.name}</span>
-								<span class="comment-time" data-time={c.createdAt}>
-									{timeAgo(c.createdAt)}
-								</span>
-							</div>
-							{(c.github || c.twitter) && (
-								<span class="comment-socials">
-									{c.github && (
-										<a
-											href={`https://github.com/${c.github}`}
-											class="comment-social"
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="GitHub profile"
-										>
-											<Icon name="github-01" size={16} />
-										</a>
-									)}
-									{c.twitter && (
-										<a
-											href={`https://x.com/${c.twitter}`}
-											class="comment-social"
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="X profile"
-										>
-											<Icon name="new-twitter" size={16} />
-										</a>
-									)}
-								</span>
-							)}
-						</div>
-						<p class="comment-body">{c.body}</p>
-					</li>
-				))
-			)
-		}
-	</ul>
-	<button type="button" id="comments-expand" class="comments-expand" hidden={hiddenCount === 0}>
-		{hiddenCount === 1 ? 'Show 1 more comment' : `Show ${hiddenCount} more comments`}
-	</button>
 </section>
 
 <style>
-	.comments {
-		margin-top: 3.5rem;
-	}
-
-	.comments-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 1.25rem;
+	.comments__body {
+		padding: 1.25rem var(--pad) 1.5rem;
 	}
 
 	.plus-icon {
@@ -533,15 +523,10 @@ const MAX_TEXTAREA_PX = 240
 	.comment-list {
 		list-style: none;
 		padding: 0;
-		margin: 0;
+		margin: 1.25rem 0 0;
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
-	}
-
-	.comment-list :global(.comment-item) {
-		border-top: 1px solid var(--border);
-		padding-top: 1.25rem;
+		gap: 1.5rem;
 	}
 
 	.comment-list:not(.is-expanded) :global(.comment-item:nth-child(n + 4)) {
@@ -628,7 +613,7 @@ const MAX_TEXTAREA_PX = 240
 	.comment-list :global(.comment-empty) {
 		font-size: 0.9375rem;
 		line-height: 1.5;
-		color: var(--fg);
+		color: var(--fg-muted);
 	}
 
 	.comment-list :global(.comment-delete) {

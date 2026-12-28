@@ -9,7 +9,7 @@ Web developer at [giftGRÜN](https://www.giftgruen.com/), founder of [Cephie Stu
 
 <p>
   <a href="https://trypetal.chat"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/petal-dark.webp"><img src=".github/readme/petal-light.webp" width="49%" alt="Petal, an AI workspace built from the ground up"></picture></a>&nbsp;
-  <a href="https://weavay.app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/weavay-dark.webp"><img src=".github/readme/weavay-light.webp" width="49%" alt="Weavay, an email client that turns threads into conversations"></picture></a>
+  <a href="https://weavay.hpbug.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/weavay-dark.webp"><img src=".github/readme/weavay-light.webp" width="49%" alt="Weavay, an email client that turns threads into conversations"></picture></a>
 </p>
 <p>
   <a href="https://cephie.app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/cephie-dark.webp"><img src=".github/readme/cephie-light.webp" width="49%" alt="Cephie Studios, my aviation tools under one sign-in"></picture></a>&nbsp;

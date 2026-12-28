@@ -4,80 +4,31 @@ import { HISTORY_DAYS } from '../lib/uptime'
 
 interface Props {
 	project?: string
-	variant?: 'compact' | 'full' | 'unified'
-	heading?: string
 }
 
-const { project, variant = 'compact', heading } = Astro.props
+const { project } = Astro.props
 
 const rows = project ? monitors.filter((m) => m.project === project) : monitors
 const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 ---
 
 {
-	variant === 'unified' && monitors.length > 0 && (
-		<section class="uptime" data-variant="unified" data-endpoint="">
-			<a class="uptime__all" href="/uptime">
-				<div class="um__head">
-					<span class="um__dot" data-state="unknown" />
-					<span class="um__name" data-overall>
-						Checking…
-					</span>
-					<span class="um__pct" data-pct>
-						—
-					</span>
-				</div>
-
-				<div
-					class="um__bar"
-					role="img"
-					aria-label="90-day uptime across every monitored service"
-				>
-					{cells.map((i) => (
-						<span
-							class="um__cell"
-							data-state="empty"
-							style={`--i:${i}`}
-							aria-hidden="true"
-						/>
-					))}
-				</div>
-
-				<div class="um__foot">
-					<span>90 days ago</span>
-					<span class="um__latency" data-latency />
-					<span>Today</span>
-				</div>
-			</a>
-		</section>
-	)
-}
-
-{
-	variant !== 'unified' && rows.length > 0 && (
-		<section class="uptime" data-variant={variant} data-endpoint={project ?? ''}>
-			{heading && (
-				<header class="uptime__head">
-					<h2 class="section-title">
-						{variant === 'compact' ? (
-							<a class="uptime__more" href="/uptime">
-								{heading}
-							</a>
-						) : (
-							heading
-						)}
-					</h2>
-					<p class="uptime__overall" data-overall>
-						Checking…
-					</p>
-				</header>
-			)}
+	rows.length > 0 && (
+		<section class="uptime" data-endpoint={project ?? ''}>
+			<div class="uptime__head">
+				{project && <h2 class="section-title">Uptime</h2>}
+				<p class:list={['uptime__status', !project && 'uptime__status--lead']} data-overall>
+					Checking…
+				</p>
+				{!project && (
+					<p class="uptime__info">{rows.length} services, checked every 5 minutes</p>
+				)}
+			</div>
 
 			<ul class="uptime__list">
 				{rows.map((row) => (
 					<li class="um" data-monitor={row.slug}>
-						<div class="um__head">
-							<span class="um__dot" data-state="unknown" />
+						<div class="um__text">
 							{project ? (
 								<span class="um__name">{row.label}</span>
 							) : (
@@ -85,9 +36,11 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 									{row.label}
 								</a>
 							)}
-							<span class="um__pct" data-pct>
-								—
-							</span>
+							<p class="um__meta">
+								<span class="um__state" data-label />
+								<span data-pct>—</span>
+								<span class="um__latency" data-latency />
+							</p>
 						</div>
 
 						<div
@@ -107,190 +60,139 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 						</div>
 
 						<p class="um__live" aria-live="polite" data-live />
-
-						<div class="um__foot">
-							<span>90 days ago</span>
-							<span class="um__latency" data-latency />
-							<span>Today</span>
-						</div>
 					</li>
 				))}
 			</ul>
+
+			<div class="uptime__axis">
+				<span class="uptime__from">90 days ago</span>
+				<span class="uptime__from uptime__from--short">Earlier</span>
+				<span>Today</span>
+			</div>
+
+			{!project && (
+				<ul class="uptime__key" aria-label="Colour key">
+					<li data-state="up">Up</li>
+					<li data-state="degraded">Degraded, below 99.5%</li>
+					<li data-state="down">Down, below 95%</li>
+					<li data-state="empty">No data</li>
+				</ul>
+			)}
 		</section>
 	)
 }
 
 <style>
 	.uptime {
-		--cell-h: 1.75rem;
-		--pad: 0.325rem;
-		--ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-		margin-top: 4.5rem;
+		--cell: 6px;
+		--days: 90;
+		--cell-h: 42px;
 		scroll-margin-top: 2rem;
-	}
-
-	.uptime[data-variant='full'] {
-		--cell-h: 2.5rem;
-		margin-top: 2.5rem;
-	}
-
-	.uptime[data-variant='unified'] {
-		--cell-h: 1.375rem;
-		margin-top: 2.75rem;
-	}
-
-	.uptime__all {
-		display: block;
-		text-decoration: none;
-		color: inherit;
-		transition: opacity var(--dur-fast) var(--ease-out);
-	}
-
-	.uptime__all:hover {
-		opacity: 0.82;
-	}
-
-	.uptime__all:has(.um__bar[data-scrub]) {
-		opacity: 1;
-	}
-
-	.uptime[data-variant='unified'] .um__name {
-		font-size: 0.8125rem;
-		font-weight: 400;
-		color: var(--fg-muted);
-		transition: color var(--dur) var(--ease-out);
-	}
-
-	.uptime[data-variant='unified'] .um__name[data-state='up'] {
-		color: var(--status-up);
-	}
-
-	.uptime[data-variant='unified'] .um__name[data-state='degraded'] {
-		color: var(--status-degraded);
-	}
-
-	.uptime[data-variant='unified'] .um__name[data-state='down'] {
-		color: var(--status-down);
 	}
 
 	.uptime__head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 1rem;
-		padding-bottom: 1.25rem;
+		gap: 0.25rem 1.5rem;
 	}
 
-	.uptime__more {
-		color: inherit;
-		text-decoration: none;
-		transition: color var(--dur-fast) var(--ease-out);
-	}
-
-	.uptime__more:hover {
-		color: var(--fg);
-	}
-
-	.uptime__overall {
-		font-size: 0.8125rem;
+	.uptime__status {
+		font-size: 0.875rem;
 		color: var(--fg-muted);
 		transition: color var(--dur) var(--ease-out);
 	}
 
-	.uptime__overall[data-state='up'] {
-		color: var(--status-up);
+	.uptime__status--lead {
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.025em;
+		line-height: 1.3;
+		color: var(--fg);
 	}
 
-	.uptime__overall[data-state='degraded'] {
+	.uptime__info {
+		font-size: 0.875rem;
+		color: var(--fg-dim);
+	}
+
+	.uptime__status[data-state='degraded'],
+	.um__state[data-state='degraded'] {
 		color: var(--status-degraded);
 	}
 
-	.uptime__overall[data-state='down'] {
+	.uptime__status[data-state='down'],
+	.um__state[data-state='down'] {
 		color: var(--status-down);
 	}
 
 	.uptime__list {
 		list-style: none;
-		margin: 0;
-		padding: 0;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1.75rem;
+		margin: 1.75rem 0 0;
+		padding: 0;
 	}
 
-	.uptime[data-variant='full'] .uptime__list {
-		gap: 2.5rem;
-	}
-
-	.um__head {
+	.um {
 		display: flex;
 		align-items: center;
-		gap: 0.55rem;
+		justify-content: space-between;
+		gap: 0.75rem 1rem;
 	}
 
-	.um__dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		flex-shrink: 0;
-		background: var(--status-idle);
-		transition: background var(--dur) var(--ease-out);
-	}
-
-	.um__dot[data-state='up'] {
-		background: var(--status-up);
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-up) 60%, transparent);
-		animation: uptime-pulse 2.8s var(--ease-out) infinite;
-	}
-
-	.um__dot[data-state='degraded'] {
-		background: var(--status-degraded);
-	}
-
-	.um__dot[data-state='down'] {
-		background: var(--status-down);
-	}
-
-	@keyframes uptime-pulse {
-		0% {
-			box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-up) 55%, transparent);
-		}
-		70% {
-			box-shadow: 0 0 0 0.35rem transparent;
-		}
-		100% {
-			box-shadow: 0 0 0 0 transparent;
-		}
+	.um__text {
+		min-width: 0;
 	}
 
 	.um__name {
-		font-size: 0.9375rem;
+		font-size: 1rem;
 		font-weight: 500;
+		line-height: 1.4;
 		color: var(--fg);
 	}
 
 	.um__name--link {
-		text-decoration: none;
-		transition: color var(--dur-fast) var(--ease-out);
+		text-decoration: underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--dur-fast) var(--ease-out);
 	}
 
 	.um__name--link:hover {
+		text-decoration-color: var(--fg-dim);
+	}
+
+	.um__meta {
+		display: flex;
+		gap: 0.625rem;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 		color: var(--fg-muted);
 	}
 
-	.um__pct {
-		margin-left: auto;
-		font-size: 0.8125rem;
-		font-variant-numeric: tabular-nums;
-		color: var(--fg-muted);
+	.um__state {
+		font-weight: 500;
+	}
+
+	.um__state:empty,
+	.um__latency:empty {
+		display: none;
+	}
+
+	.um__latency {
+		color: var(--fg-dim);
 	}
 
 	.um__bar {
 		position: relative;
 		display: flex;
-		align-items: center;
-		gap: 2px;
-		margin-top: calc(0.6rem - var(--pad));
-		height: calc(var(--cell-h) + var(--pad) * 2);
+		flex-shrink: 0;
+		width: calc(var(--cell) * var(--days));
+		height: var(--cell-h);
 		touch-action: pan-y;
 		-webkit-tap-highlight-color: transparent;
 	}
@@ -298,84 +200,46 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 	.um__bar:focus-visible {
 		outline: 2px solid var(--fg-muted);
 		outline-offset: 4px;
-		border-radius: 4px;
 	}
 
 	.um__bar::before {
 		content: '';
 		position: absolute;
-		inset: -0.5rem 0 -0.35rem;
+		inset: -0.5rem 0;
 	}
 
 	.um__cell {
-		flex: 1 1 0;
-		min-width: 0;
-		height: var(--cell-h);
-		border-radius: 2px;
-		background: var(--border);
-		--glow: var(--fg-dim);
-		transform: scaleY(0.35);
-		transform-origin: center;
+		flex: none;
+		width: var(--cell);
+		height: 100%;
+		background: var(--lines);
 		opacity: 0;
-		transition:
-			transform var(--dur-slow) var(--ease-out) calc(var(--i) * 6ms),
-			opacity var(--dur) var(--ease-out) calc(var(--i) * 6ms),
-			background var(--dur) var(--ease-out) calc(var(--i) * 6ms);
-	}
-
-	.um__cell[data-state='empty'] {
-		background: var(--border);
-		--glow: var(--fg-dim);
-	}
-
-	.um__cell[data-state='up'] {
-		background: var(--status-up);
-		--glow: var(--status-up);
-	}
-
-	.um__cell[data-state='degraded'] {
-		background: var(--status-degraded);
-		--glow: var(--status-degraded);
-	}
-
-	.um__cell[data-state='down'] {
-		background: var(--status-down);
-		--glow: var(--status-down);
+		transition: opacity var(--dur) var(--ease-out) calc(var(--i) * 6ms);
 	}
 
 	.um__bar.is-loaded .um__cell {
-		transform: scaleY(1);
 		opacity: 1;
 	}
 
 	.um__bar.is-live .um__cell {
-		transition:
-			transform 240ms var(--ease-spring),
-			opacity 180ms var(--ease-out),
-			box-shadow 180ms var(--ease-out),
-			background var(--dur) var(--ease-out);
+		transition: opacity 120ms linear;
 	}
 
 	.um__bar.is-live[data-scrub] .um__cell {
-		opacity: 0.5;
+		opacity: 0.45;
 	}
 
 	.um__bar.is-live .um__cell[data-near='2'] {
-		opacity: 0.75;
-		transform: scaleY(1.08);
+		opacity: 0.65;
 	}
 
 	.um__bar.is-live .um__cell[data-near='1'] {
-		opacity: 0.92;
-		transform: scaleY(1.19);
+		opacity: 0.85;
 	}
 
 	.um__bar.is-live .um__cell[data-near='0'] {
+		background: var(--ink);
 		opacity: 1;
-		transform: scaleY(1.34);
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--glow) 70%, transparent),
-			0 0 12px -2px color-mix(in srgb, var(--glow) 60%, transparent);
 	}
 
 	.um__live {
@@ -389,61 +253,134 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 		white-space: nowrap;
 	}
 
-	.um__foot {
+	.uptime__axis {
 		display: flex;
-		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		margin-top: calc(0.5rem - var(--pad));
-		font-size: 0.6875rem;
+		width: calc(var(--cell) * var(--days));
+		margin: 0.625rem 0 0 auto;
+		font-size: 0.8125rem;
 		color: var(--fg-dim);
 	}
 
-	.um__latency {
-		font-variant-numeric: tabular-nums;
+	.uptime__from--short {
+		display: none;
 	}
 
-	@media (max-width: 640px) {
-		.um__cell:nth-child(-n + 45) {
+	.uptime__key {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem 1.25rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		font-size: 0.8125rem;
+		color: var(--fg-muted);
+	}
+
+	.uptime__key li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.uptime__key li::before {
+		content: '';
+		width: 12px;
+		height: 12px;
+		background: var(--lines) 0 100% / 100% 42px;
+	}
+
+	.um__cell,
+	.uptime__key li {
+		--ink: color-mix(in srgb, var(--fg) 20%, transparent);
+		--lines: repeating-linear-gradient(transparent 0 2px, var(--ink) 2px 4px, transparent 4px 6px);
+	}
+
+	.um__cell[data-state='up'],
+	.uptime__key li[data-state='up'] {
+		--ink: var(--status-up);
+		--lines: linear-gradient(
+			transparent 0px 2px,
+			var(--ink) 2px 4px,
+			transparent 4px 8px,
+			var(--ink) 8px 10px,
+			transparent 10px 14px,
+			var(--ink) 14px 16px,
+			transparent 16px 19px,
+			var(--ink) 19px 22px,
+			transparent 22px 25px,
+			var(--ink) 25px 28px,
+			transparent 28px 31px,
+			var(--ink) 31px 35px,
+			transparent 35px 36px,
+			var(--ink) 36px 41px,
+			transparent 41px
+		);
+	}
+
+	.um__cell[data-state='degraded'],
+	.uptime__key li[data-state='degraded'] {
+		--ink: var(--status-degraded);
+		--lines: repeating-linear-gradient(transparent 0 1px, var(--ink) 1px 4px, transparent 4px 6px);
+	}
+
+	.um__cell[data-state='down'],
+	.uptime__key li[data-state='down'] {
+		--ink: var(--status-down);
+		--lines: repeating-linear-gradient(transparent 0 0px, var(--ink) 0px 5px, transparent 5px 6px);
+	}
+
+	@media (min-width: 864px) {
+		.um__state:not(:empty) ~ .um__latency {
+			display: none;
+		}
+	}
+
+	@media (max-width: 863px) {
+		.um {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.um__text {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 0 1rem;
+			max-width: calc(var(--cell) * var(--days));
+		}
+
+		.uptime__axis {
+			margin-left: 0;
+		}
+	}
+
+	@media (max-width: 699px) {
+		.um__bar,
+		.um__text,
+		.uptime__axis {
+			width: round(down, 100%, var(--cell));
+			max-width: calc(var(--cell) * var(--days));
+		}
+
+		.um__bar {
+			justify-content: flex-end;
+			overflow-x: clip;
+		}
+
+		.uptime__from {
 			display: none;
 		}
 
-		.um__foot > :first-child::before {
-			content: '45 ';
-		}
-
-		.um__foot > :first-child {
-			font-size: 0;
-		}
-
-		.um__foot > :first-child::before,
-		.um__foot > :first-child::after {
-			font-size: 0.6875rem;
-		}
-
-		.um__foot > :first-child::after {
-			content: 'days ago';
+		.uptime__from--short {
+			display: inline;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.um__cell {
 			transition-delay: 0ms;
-			transition-duration: 1ms;
-		}
-
-		.um__bar.is-live .um__cell {
-			transition-duration: 1ms;
-		}
-
-		.um__bar.is-live .um__cell[data-near='0'],
-		.um__bar.is-live .um__cell[data-near='1'],
-		.um__bar.is-live .um__cell[data-near='2'] {
-			transform: scaleY(1);
-		}
-
-		.um__dot[data-state='up'] {
-			animation: none;
 		}
 	}
 </style>
@@ -929,75 +866,6 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 		for (const scrubber of scrubbers) scrubber.end()
 	}
 
-	function combine(monitors: Monitor[]): Monitor | null {
-		if (!monitors.length) return null
-
-		const dayCount = Math.max(...monitors.map((m) => m.days.length))
-		const days: Day[] = Array.from({ length: dayCount }, (_, i) => {
-			let checks = 0
-			let ok = 0
-			let latencySum = 0
-			let latencyCount = 0
-			let date = ''
-
-			for (const monitor of monitors) {
-				const day = monitor.days[i]
-				if (!day) continue
-				date ||= day.date
-				if (day.uptime === null || day.checks === 0) continue
-				checks += day.checks
-				ok += (day.uptime / 100) * day.checks
-				if (day.avgLatencyMs !== null) {
-					latencySum += day.avgLatencyMs * day.checks
-					latencyCount += day.checks
-				}
-			}
-
-			return {
-				date,
-				uptime: checks ? (ok / checks) * 100 : null,
-				avgLatencyMs: latencyCount ? Math.round(latencySum / latencyCount) : null,
-				checks,
-			}
-		})
-
-		const totals = days.reduce(
-			(acc, d) => {
-				if (d.uptime !== null) {
-					acc.ok += (d.uptime / 100) * d.checks
-					acc.total += d.checks
-				}
-				return acc
-			},
-			{ ok: 0, total: 0 }
-		)
-
-		const known = monitors.filter((m) => m.status !== 'unknown')
-		const status: Monitor['status'] = !known.length
-			? 'unknown'
-			: known.some((m) => m.status === 'down')
-				? 'down'
-				: known.some((m) => m.status === 'degraded')
-					? 'degraded'
-					: 'up'
-
-		const latencies = monitors.map((m) => m.avgLatencyMs).filter((v): v is number => v !== null)
-
-		return {
-			slug: 'all',
-			project: 'all',
-			title: 'All systems',
-			status,
-			uptime24h: null,
-			uptime90d: totals.total ? (totals.ok / totals.total) * 100 : null,
-			avgLatencyMs: latencies.length
-				? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length)
-				: null,
-			lastCheckedAt: null,
-			days,
-		}
-	}
-
 	function fillBar(bar: HTMLElement | null, days: Day[]) {
 		if (!bar) return
 		const cells = bar.querySelectorAll<HTMLElement>('.um__cell')
@@ -1008,41 +876,6 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 		bar.classList.add('is-loaded')
 		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		window.setTimeout(() => bar.classList.add('is-live'), still ? 0 : INTRO_MS)
-	}
-
-	function renderUnified(section: HTMLElement, monitors: Monitor[]) {
-		const all = combine(monitors)
-		const label = section.querySelector('[data-overall]')
-
-		if (!all || all.status === 'unknown') {
-			if (label) {
-				label.textContent = 'No data yet'
-				label.removeAttribute('data-state')
-			}
-			return
-		}
-
-		section.querySelector('.um__dot')?.setAttribute('data-state', all.status)
-
-		if (label) {
-			label.textContent =
-				all.status === 'up'
-					? 'All systems operational'
-					: all.status === 'degraded'
-						? 'Degraded performance'
-						: 'Partial outage'
-			label.setAttribute('data-state', all.status)
-		}
-
-		const pct = section.querySelector('[data-pct]')
-		if (pct) pct.textContent = `${formatPct(all.uptime90d)} uptime`
-
-		const latency = section.querySelector('[data-latency]')
-		if (latency) {
-			latency.textContent = all.avgLatencyMs === null ? '' : `${all.avgLatencyMs}ms avg · 24h`
-		}
-
-		fillBar(section.querySelector<HTMLElement>('.um__bar'), all.days)
 	}
 
 	function render(section: HTMLElement, monitors: Monitor[]) {
@@ -1059,15 +892,23 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 				else if (monitor.status === 'degraded' && worst !== 'down') worst = 'degraded'
 			}
 
-			row.querySelector('.um__dot')?.setAttribute('data-state', monitor.status)
+			const label = row.querySelector<HTMLElement>('[data-label]')
+			if (label) {
+				label.dataset.state = monitor.status
+				label.textContent =
+					monitor.status === 'down'
+						? 'Down'
+						: monitor.status === 'degraded'
+							? 'Degraded'
+							: ''
+			}
 
 			const pct = row.querySelector('[data-pct]')
-			if (pct) pct.textContent = `${formatPct(monitor.uptime90d)} uptime`
+			if (pct) pct.textContent = formatPct(monitor.uptime90d)
 
 			const latency = row.querySelector('[data-latency]')
 			if (latency) {
-				latency.textContent =
-					monitor.avgLatencyMs === null ? '' : `${monitor.avgLatencyMs}ms avg · 24h`
+				latency.textContent = monitor.avgLatencyMs === null ? '' : `${monitor.avgLatencyMs} ms`
 			}
 
 			fillBar(row.querySelector<HTMLElement>('.um__bar'), monitor.days)
@@ -1104,14 +945,12 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 			const url = project
 				? `/api/uptime?project=${encodeURIComponent(project)}`
 				: '/api/uptime'
-			const unified = section.dataset.variant === 'unified'
 
 			fetch(url)
 				.then((res) => res.json())
 				.then((data: { monitors?: Monitor[] }) => {
 					if (!Array.isArray(data?.monitors)) return
-					if (unified) renderUnified(section, data.monitors)
-					else render(section, data.monitors)
+					render(section, data.monitors)
 				})
 				.catch(() => {
 					const overall = section.querySelector('[data-overall]')

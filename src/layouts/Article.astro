@@ -86,89 +86,57 @@ const articleSchema = {
 	publishedTime={isoDate}
 	schema={articleSchema}
 >
-	<TopBar width="72rem" />
+	<div class="frame">
+		<div class="frame__col">
+			<TopBar href="/posts" label="All posts" framed />
 
-	<div class="page">
-		<div class="grid">
-			<article class="article">
-				<h1 class="title" data-enter style="--d:0">{title}</h1>
-				<p class="date" data-enter style="--d:1">{formatted}</p>
-				<PostStats slug={slug} readingMinutes={readingMinutes} />
-				<div class="prose">
-					{html ? <div set:html={html} /> : <slot />}
-				</div>
+			<main>
+				<article>
+					<header class="head">
+						<h1 class="title">{title}</h1>
+						<PostStats slug={slug} date={formatted} readingMinutes={readingMinutes} />
+					</header>
 
-				<footer class="author" data-reveal>
-					<img
-						src="/assets/avatar.jpg"
-						alt=""
-						class="author__avatar"
-						width="48"
-						height="48"
-						loading="lazy"
-					/>
-					<div class="author__text">
-						<p class="author__name">Written by Jakob Pütz</p>
-						<p class="author__bio">
-							Full-stack developer in Aachen, building Petal.
-						</p>
+					<div class="prose">
+						{html ? <div set:html={html} /> : <slot />}
 					</div>
-					<div class="author__actions">
-						<a href="#" class="btn btn--primary btn--sm" data-contact-link>Get in touch</a>
-						<a href="/posts" class="btn btn--sm" data-astro-prefetch>More writing</a>
-					</div>
-				</footer>
-			</article>
 
-			<aside class="comments-aside">
+					<footer class="author">
+						<img
+							src="/assets/avatar.jpg"
+							alt=""
+							class="author__avatar"
+							width="48"
+							height="48"
+							loading="lazy"
+						/>
+						<div class="author__text">
+							<p class="author__name">Written by Jakob Pütz</p>
+							<p class="author__bio">Full-stack developer in Aachen, building Petal.</p>
+						</div>
+						<div class="author__actions">
+							<a href="#" class="btn btn--primary btn--sm" data-contact-link>Get in touch</a>
+							<a href="/posts" class="btn btn--sm" data-astro-prefetch>More writing</a>
+						</div>
+					</footer>
+				</article>
+
 				<Comments slug={slug} comments={comments} />
-			</aside>
+			</main>
+
+			<Footer framed />
 		</div>
 	</div>
-
-	<Footer width="72rem" />
 </Layout>
 
 <style>
-	.page {
-		min-height: 100vh;
-		padding: 2.5rem 1.5rem 5rem;
-	}
-
-	.grid {
-		width: 100%;
-		max-width: 72rem;
-		margin: 0 auto;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 3.5rem;
-	}
-
-	@media (min-width: 820px) {
-		.grid {
-			grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.75fr);
-			gap: 4rem;
-			align-items: start;
-		}
-	}
-
-	.article {
-		width: 100%;
-		min-width: 0;
-	}
-
-	.comments-aside {
-		min-width: 0;
-		max-width: 20rem;
-	}
-
-	.comments-aside :global(.comments) {
-		margin-top: 0;
-		width: 100%;
+	.head {
+		padding: 1.5rem var(--pad) 1.5rem;
+		border-bottom: 1px solid var(--line);
 	}
 
 	.title {
-		font-size: clamp(2rem, 4.5vw, 2.75rem);
+		font-size: clamp(2rem, 5vw, 2.75rem);
 		font-weight: 600;
 		letter-spacing: -0.04em;
 		line-height: 1.08;
@@ -176,13 +144,13 @@ const articleSchema = {
 	}
 
 	.author {
-		margin-top: 4rem;
-		padding-top: 1.5rem;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 1rem 1.25rem;
-		border-top: 1px solid var(--border);
+		margin-top: 3rem;
+		padding: 1.25rem var(--pad);
+		border-top: 1px solid var(--line);
 	}
 
 	.author__avatar {
@@ -216,27 +184,14 @@ const articleSchema = {
 		gap: 0.5rem;
 	}
 
-	.date {
-		font-size: 0.875rem;
-		color: var(--fg-dim);
-		margin-top: 0.5rem;
-	}
-
 	.prose {
-		margin-top: 2.5rem;
+		padding: 2rem var(--pad) 0;
 	}
 
 	.prose > :global(div) {
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
-	}
-
-	.prose :global(p),
-	.prose :global(li) {
-		text-align: justify;
-		hyphens: auto;
-		-webkit-hyphens: auto;
 	}
 
 	.prose :global(p) {
@@ -419,7 +374,6 @@ const articleSchema = {
 		height: auto;
 		display: block;
 		border-radius: 0.625rem;
-		box-shadow: 0 0 0 1px var(--border);
 	}
 
 	.prose :global(.md-table) {
@@ -478,7 +432,6 @@ const articleSchema = {
 		flex-shrink: 0;
 		opacity: 0.7;
 		border-radius: 0;
-		box-shadow: none;
 		transition: transform var(--dur) var(--ease-out);
 	}
 

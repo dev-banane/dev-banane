@@ -146,8 +146,8 @@ const primaryLabel =
 
 			{
 				Boolean(project.monitors?.length) && (
-					<div data-reveal>
-						<Uptime project={project.slug} heading="Uptime" variant="full" />
+					<div class="uptime-block" data-reveal>
+						<Uptime project={project.slug} />
 					</div>
 				)
 			}
@@ -297,5 +297,9 @@ const primaryLabel =
 		.more__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
+
+	.uptime-block {
+		margin-top: 2.5rem;
 	}
 </style>

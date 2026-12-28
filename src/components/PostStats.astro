@@ -4,18 +4,21 @@ import { CHAT_ENABLED } from '../data/site'
 
 interface Props {
 	slug: string
+	date: string
 	readingMinutes?: number
 }
 
-const { slug, readingMinutes = 1 } = Astro.props
+const { slug, date, readingMinutes = 1 } = Astro.props
 ---
 
 <div class="post-stats" data-slug={slug}>
-	<div class="meta-row">
+	<p class="meta-row">
+		<span class="meta">{date}</span>
+		<span class="dot">·</span>
 		<span class="meta reading-time">{readingMinutes} min read</span>
 		<span class="dot">·</span>
 		<span class="meta"><span class="view-count">0</span> views</span>
-	</div>
+	</p>
 
 	<div class="action-bar">
 		<div class="votes" role="group" aria-label="Rate this post">
@@ -23,19 +26,16 @@ const { slug, readingMinutes = 1 } = Astro.props
 				<Icon name="thumbs-up" class="vote__icon" size={16} />
 				<span class="up-count">0</span>
 			</button>
-			<span class="votes__divider" aria-hidden="true"></span>
 			<button class="vote vote-down" aria-label="Downvote" aria-pressed="false">
 				<Icon name="thumbs-down" class="vote__icon" size={16} />
 				<span class="down-count">0</span>
 			</button>
 		</div>
 
-		<div class="links">
-			<button type="button" class="btn btn--sm copy-link">
-				<Icon name="link-02" size={14} />
-				<span class="copy-link__label">Copy link</span>
-			</button>
-		</div>
+		<button type="button" class="btn btn--sm copy-link">
+			<Icon name="link-02" size={14} />
+			<span class="copy-link__label">Copy link</span>
+		</button>
 	</div>
 </div>
 
@@ -56,53 +56,44 @@ const { slug, readingMinutes = 1 } = Astro.props
 
 <style>
 	.post-stats {
-		margin-top: 1.5rem;
-		padding-bottom: 1.75rem;
-		border-bottom: 1px solid var(--border);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.875rem 1.5rem;
+		margin-top: 1.25rem;
 	}
 
 	.meta-row {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 		color: var(--fg-dim);
 	}
 
-	.action-bar {
+	.action-bar,
+	.votes {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-top: 1rem;
-	}
-
-	.votes {
-		display: inline-flex;
-		align-items: stretch;
-		height: 2rem;
-		border-radius: 9999px;
-		border: 1px solid var(--border-strong);
-		overflow: hidden;
-	}
-
-	.votes__divider {
-		width: 1px;
-		margin: 0.4rem 0;
-		background: var(--border-strong);
+		gap: 0.375rem;
 	}
 
 	.vote {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		padding: 0 0.8rem;
+		height: 2rem;
+		padding: 0 0.7rem;
 		border: none;
-		background: transparent;
+		border-radius: 0.5rem;
+		background: var(--glass-bg);
 		color: var(--fg-muted);
 		font-family: inherit;
 		font-size: 0.8125rem;
-		font-weight: 600;
+		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 		cursor: pointer;
 		transition:
@@ -112,7 +103,7 @@ const { slug, readingMinutes = 1 } = Astro.props
 
 	.vote:hover {
 		color: var(--fg);
-		background: var(--glass-bg);
+		background: var(--glass-bg-hover);
 	}
 
 	.vote__icon {
@@ -187,11 +178,6 @@ const { slug, readingMinutes = 1 } = Astro.props
 
 	.vote.is-error {
 		color: #e5484d;
-	}
-
-	.links {
-		display: flex;
-		gap: 1rem;
 	}
 
 	.copy-link.is-copied {

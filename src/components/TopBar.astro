@@ -6,12 +6,13 @@ interface Props {
 	href?: string
 	label?: string
 	width?: string
+	framed?: boolean
 }
 
-const { href = '/', label = 'Back', width = '40rem' } = Astro.props
+const { href = '/', label = 'Back', width = '40rem', framed = false } = Astro.props
 ---
 
-<header class="top">
+<header class:list={['top', framed && 'top--framed']}>
 	<div class="top__inner" style={`--top-width:${width}`}>
 		<a href={href} class="back" data-astro-prefetch="load">
 			<Icon name="arrow-left-01" class="back__icon" size={15} />
@@ -34,6 +35,14 @@ const { href = '/', label = 'Back', width = '40rem' } = Astro.props
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
+	}
+
+	.top--framed {
+		padding: 1rem var(--pad);
+	}
+
+	.top--framed .top__inner {
+		max-width: none;
 	}
 
 	.back {
