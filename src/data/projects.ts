@@ -11,7 +11,6 @@ export type Project = {
   summary: string[];
   period?: string;
   role: string;
-  owner?: string;
   status: 'Live' | 'In development' | 'Archived';
   stack: string[];
   highlights?: { label: string; value: string }[];
@@ -154,11 +153,10 @@ export const projects: Project[] = [
     tagline: 'An email client that threads your mail into real conversations instead of isolated messages.',
     summary: [
       'Weavay is an email client that stops treating messages as isolated items. It connects every thread to the people it touches, so mail reads like an actual conversation instead of a pile of separate messages.',
-      'I helped develop it in my free time. Weavay is now part of HPB UG.',
+      'I built Weavay because I wanted my own alternative to Google Workspace, since I manage multiple domains and projects that each need their own mailbox.',
     ],
-    period: '2026',
-    role: 'Contributor',
-    owner: 'HPB UG (haftungsbeschränkt)',
+    period: 'Since 2026',
+    role: 'Solo developer',
     status: 'In development',
     stack: ['Go', 'TypeScript', 'React', 'Vite', 'Postgres', 'Docker', 'IMAP / SMTP'],
     cover: '/assets/work/weavay.webp',
