@@ -325,20 +325,30 @@
   .band::after {
     --mark: linear-gradient(var(--fg-muted) 0 0);
     --clear: linear-gradient(var(--bg) 0 0);
+    --outer-mark: var(--mark);
+    --outer-clear: var(--clear);
     content: "";
     position: absolute;
     z-index: 2;
-    inset: -10px -11px auto;
+    inset: -10px calc(-11px - var(--rail)) auto;
     height: 21px;
     background:
-      var(--mark) 4px 10px / 13px 1px,
-      var(--mark) 10px 4px / 1px 13px,
-      var(--mark) calc(100% - 4px) 10px / 13px 1px,
-      var(--mark) calc(100% - 10px) 4px / 1px 13px,
-      var(--clear) 0 10px / 21px 1px,
-      var(--clear) 10px 0 / 1px 21px,
-      var(--clear) 100% 10px / 21px 1px,
-      var(--clear) calc(100% - 10px) 0 / 1px 21px;
+      var(--mark) calc(var(--rail) + 4px) 10px / 13px 1px,
+      var(--mark) calc(var(--rail) + 10px) 4px / 1px 13px,
+      var(--mark) calc(100% - var(--rail) - 4px) 10px / 13px 1px,
+      var(--mark) calc(100% - var(--rail) - 10px) 4px / 1px 13px,
+      var(--outer-mark) 4px 10px / 13px 1px,
+      var(--outer-mark) 10px 4px / 1px 13px,
+      var(--outer-mark) calc(100% - 4px) 10px / 13px 1px,
+      var(--outer-mark) calc(100% - 10px) 4px / 1px 13px,
+      var(--clear) var(--rail) 10px / 21px 1px,
+      var(--clear) calc(var(--rail) + 10px) 0 / 1px 21px,
+      var(--clear) calc(100% - var(--rail)) 10px / 21px 1px,
+      var(--clear) calc(100% - var(--rail) - 10px) 0 / 1px 21px,
+      var(--outer-clear) 0 10px / 21px 1px,
+      var(--outer-clear) 10px 0 / 1px 21px,
+      var(--outer-clear) 100% 10px / 21px 1px,
+      var(--outer-clear) calc(100% - 10px) 0 / 1px 21px;
     background-repeat: no-repeat;
     pointer-events: none;
   }
@@ -363,6 +373,13 @@
     background: linear-gradient(to left, var(--tint), var(--bg) 66%);
     mask: url("/assets/title.svg") right bottom / 600px 72px no-repeat;
     pointer-events: none;
+  }
+
+  @media (max-width: 56rem) {
+    .band::after {
+      --outer-mark: linear-gradient(transparent 0 0);
+      --outer-clear: linear-gradient(transparent 0 0);
+    }
   }
 
   @media (max-width: 640px) {
