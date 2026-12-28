@@ -57,13 +57,13 @@ const primaryLabel =
 	ogImage={ogImage}
 	schema={projectSchema}
 >
-	<TopBar href="/#work" label="All work" width="52rem" />
+	<TopBar href="/#work" label="All work" width="48rem" />
 
 	<div class="page">
 		<div class="inner">
 			<header class="head">
 				<div class="title-row" data-enter style="--d:0">
-					<h1 class="title">{project.title}</h1>
+					<h1 class="page-title">{project.title}</h1>
 					<StatusBadge status={project.status} />
 				</div>
 				<p class="subline" data-enter style="--d:1">
@@ -112,7 +112,7 @@ const primaryLabel =
 			</header>
 
 			<div class="cover-wrap" data-enter style="--d:4">
-				<ProjectCover project={project} eager sizes="(min-width: 52rem) 52rem, 100vw" />
+				<ProjectCover project={project} eager sizes="(min-width: 48rem) 48rem, 100vw" />
 			</div>
 
 			<div class="body" data-reveal>
@@ -162,7 +162,7 @@ const primaryLabel =
 		</div>
 	</div>
 
-	<Footer width="52rem" />
+	<Footer width="48rem" />
 </Layout>
 
 <style>
@@ -173,7 +173,7 @@ const primaryLabel =
 
 	.inner {
 		width: 100%;
-		max-width: 52rem;
+		max-width: 48rem;
 		margin: 0 auto;
 	}
 
@@ -184,13 +184,6 @@ const primaryLabel =
 		gap: 0.65rem;
 	}
 
-	.title {
-		font-size: clamp(1.875rem, 5vw, 2.5rem);
-		font-weight: 600;
-		letter-spacing: -0.03em;
-		line-height: 1.1;
-		color: var(--fg);
-	}
 
 	.subline {
 		margin-top: 0.6rem;
@@ -243,13 +236,7 @@ const primaryLabel =
 		flex-direction: column-reverse;
 		justify-content: flex-end;
 		gap: 0.45rem;
-		padding: 0.1rem 1.25rem;
-		border-left: 1px solid var(--border);
-	}
-
-	.stat:first-child {
-		padding-left: 0;
-		border-left: none;
+		padding-right: 1.25rem;
 	}
 
 	.stat dd {
@@ -257,12 +244,9 @@ const primaryLabel =
 		font-size: clamp(1.75rem, 4vw, 2.25rem);
 		font-weight: 600;
 		letter-spacing: -0.04em;
+		color: var(--fg);
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
-		background: linear-gradient(180deg, var(--fg) 40%, var(--fg-muted));
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
 	}
 
 	.stat dt {
@@ -276,17 +260,10 @@ const primaryLabel =
 		.stats {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-
-		.stat:nth-child(odd) {
-			padding-left: 0;
-			border-left: none;
-		}
 	}
 
 	.stack-used {
-		margin-top: 3rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--border);
+		margin-top: 3.5rem;
 	}
 
 	.stack-used :global(.stack-icons) {
@@ -294,9 +271,7 @@ const primaryLabel =
 	}
 
 	.more {
-		margin-top: 4rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--border);
+		margin-top: 4.5rem;
 	}
 
 	.more__title {
@@ -308,7 +283,7 @@ const primaryLabel =
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 2.5rem 1.75rem;
+		gap: 2.25rem 1.25rem;
 	}
 
 	@media (min-width: 640px) {

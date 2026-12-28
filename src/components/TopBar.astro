@@ -13,7 +13,7 @@ const { href = '/', label = 'Back', width = '40rem' } = Astro.props
 
 <header class="top">
 	<div class="top__inner" style={`--top-width:${width}`}>
-		<a href={href} class="btn btn--sm back" data-astro-prefetch="load">
+		<a href={href} class="back" data-astro-prefetch="load">
 			<Icon name="arrow-left-01" class="back__icon" size={15} />
 			{label}
 		</a>
@@ -37,7 +37,17 @@ const { href = '/', label = 'Back', width = '40rem' } = Astro.props
 	}
 
 	.back {
-		padding-left: 0.6rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		height: 2rem;
+		font-size: 0.9375rem;
+		color: var(--fg-muted);
+		transition: color var(--dur-fast) var(--ease-out);
+	}
+
+	.back:hover {
+		color: var(--fg);
 	}
 
 	.back__icon {
@@ -46,11 +56,5 @@ const { href = '/', label = 'Back', width = '40rem' } = Astro.props
 
 	.back:hover .back__icon {
 		transform: translateX(-2px);
-	}
-
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.back:hover .back__icon {
-			animation: back-beckon 0.8s var(--ease-in-out) infinite;
-		}
 	}
 </style>

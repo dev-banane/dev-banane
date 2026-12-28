@@ -1,50 +1,48 @@
-## Hi there, I'm Jakob 👋
+<a href="https://devjakob.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.webp"><img src=".github/readme/banner-light.webp" width="100%" alt="Jakob Pütz, above a dithered palm beach"></picture></a>
 
-Full-stack developer. I build and ship web applications, APIs, and platforms that people actually use. From ATC tools with 9,000+ users to developer APIs and Discord bots for management and moderation.
+Full-stack developer in Aachen, Germany. I'm 17 and I build products people actually use.<br>
+Web developer at [giftGRÜN](https://www.giftgruen.com/), founder of [Cephie Studios](https://cephie.app).
 
--   👀 I'm currently working at [giftGRÜN](https://www.giftgruen.com/) and run [Cephie](https://cephie.app) on the side.
--   🌱 I'm currently learning Go and C
--   💞️ I love collaborating on open source projects!
--   🤝 Let me know if you want to start a project together!
+[devjakob.com](https://devjakob.com) &nbsp;·&nbsp; [me@devjakob.com](mailto:me@devjakob.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/jakobpuetz) &nbsp;·&nbsp; [X](https://x.com/devbanane) &nbsp;·&nbsp; [Discord](https://discord.com/users/798485492621770792) &nbsp;·&nbsp; [Instagram](https://instagram.com/_jakob09)
 
-### Check out my website: *[devjakob.com](https://devjakob.com)*
+<br>
 
-<div align="left">
-  <img src="https://widgets.1ceit.com/dev-banane/spotify?v=1" width="49%" alt="Now Playing on Spotify"/>
-  <img src="https://widgets.1ceit.com/dev-banane/steam?v=1" width="49%" alt="Now Gaming on Steam"/>
-</div>
+<p>
+  <a href="https://trypetal.chat"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/petal-dark.webp"><img src=".github/readme/petal-light.webp" width="49%" alt="Petal, an AI workspace built from the ground up"></picture></a>&nbsp;
+  <a href="https://weavay.app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/weavay-dark.webp"><img src=".github/readme/weavay-light.webp" width="49%" alt="Weavay, an email client that turns threads into conversations"></picture></a>
+</p>
+<p>
+  <a href="https://cephie.app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/cephie-dark.webp"><img src=".github/readme/cephie-light.webp" width="49%" alt="Cephie Studios, my aviation tools under one sign-in"></picture></a>&nbsp;
+  <a href="https://neoomsi.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/neoomsi-dark.webp"><img src=".github/readme/neoomsi-light.webp" width="49%" alt="neoOMSI, the bus simulator OMSI 2 rebuilt on a 64-bit engine"></picture></a>
+</p>
+<p>
+  <a href="https://ac-map.devjakob.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/acserver-dark.webp"><img src=".github/readme/acserver-light.webp" width="49%" alt="AC Server, an Assetto Corsa server with a live 3D map"></picture></a>&nbsp;
+  <a href="https://github.com/cephie-studios/pfcontrol-2"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/pfcontrol-dark.webp"><img src=".github/readme/pfcontrol-light.webp" width="49%" alt="PFControl, flight strips for virtual ATC, no longer active"></picture></a>
+</p>
 
----
+### More
 
-### Things I've built
+**[ToonScope](https://github.com/dev-banane/toonscope)**<br>
+A codebase map that saves AI agents tokens.
 
-**[PFControl v2](https://github.com/cephie-studios/pfcontrol-2)**  
-An ATC strip and flight management platform for Project Flight and Roblox aviation that I built from the ground up. It gave controllers and pilots real-time coordination and grew to over 12,000 registered users. It's no longer active, but the code is on GitHub.
+**[FSD + WebEye](https://github.com/dev-banane/fsd)**<br>
+A classic flight-sim server with a live traffic map.
 
-**[Cephie Cloud](https://cephie.app)**  
-One sign-in for every Cephie product. It merges what used to be four separate apps (the marketing site, the PFConnect bot dashboard, Snap image hosting, and the developer and admin dashboards) into a single Vite + React + shadcn/ui app with a Go server. Configure the PFConnect Bot under Server Setup, manage your images under Media, and get API keys under Developers.
+**[Userscripts+](https://chromewebstore.google.com/detail/userscripts+/medfogfdmpehaobediffiglninaahpng)**<br>
+A userscript manager with a security toolkit.
 
-**[Cephie API](https://api.cephie.app)**  
-The Go backend behind Cloud and every other integration: guild configs, shifts, transcripts, images, and flight assets. MongoDB, Redis and R2 underneath, with scoped API keys, per-key rate limits, and [OpenAPI documentation](https://api.cephie.app/docs).
+**[Tools](https://tools.devjakob.com)**<br>
+The dev tabs I kept reopening, without the ads.
 
-**[PFConnect Bot](https://cephie.app/servers)**  
-A Discord bot for virtual airlines and aviation communities: tickets and transcripts, welcome and rank-up messages, staff shifts, and logging, all configurable from Cloud with live previews. Dozens of major groups use it to run their servers.
+### Built with
 
----
+TypeScript, Go, Rust and Python. React, Astro and Next.js on the front, Postgres, Redis and Cloudflare Workers behind it.
 
-### Skills & technologies
+<br>
 
-[![Languages](https://skillicons.dev/icons?i=java,python,ts,js,html,css)](https://skillicons.dev)
-[![Frontend](https://skillicons.dev/icons?i=react,vue,nextjs,vite,tailwind)](https://skillicons.dev)
-[![Backend](https://skillicons.dev/icons?i=nodejs,bun,fastapi,npm)](https://skillicons.dev)
-[![Databases](https://skillicons.dev/icons?i=postgres,mysql,redis,sqlite,mongodb,supabase)](https://skillicons.dev)
-[![DevOps](https://skillicons.dev/icons?i=docker,nginx,linux,cloudflare,git)](https://skillicons.dev)
-[![Automation](https://skillicons.dev/icons?i=n8n)](https://skillicons.dev)
+<p>
+  <img src="https://widgets.1ceit.com/dev-banane/spotify?v=1" width="49%" alt="Now playing on Spotify">&nbsp;
+  <img src="https://widgets.1ceit.com/dev-banane/steam?v=1" width="49%" alt="Now playing on Steam">
+</p>
 
----
-
-### Connect with me
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-devjakob-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/devjakob)
-[![Instagram](https://img.shields.io/badge/Instagram-_jakob09-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/_jakob09)
-[![Discord](https://img.shields.io/badge/Discord-jakob-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/798485492621770792)
+<sub>This repository also holds the source of [devjakob.com](https://devjakob.com). If you like what I make, you can [buy me a coffee](https://buymeacoffee.com/devjakob).</sub>

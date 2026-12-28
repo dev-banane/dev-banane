@@ -1,5 +1,10 @@
 /// <reference types="astro/client" />
 
+declare module 'virtual:build-id' {
+  const id: string;
+  export default id;
+}
+
 interface D1Result<T = Record<string, unknown>> {
   results: T[];
   success: boolean;

@@ -78,7 +78,7 @@ import Icon from './Icon.astro'
 		margin: auto;
 		padding: 0;
 		border: none;
-		border-radius: 2rem;
+		border-radius: 0.875rem;
 		background: var(--bg);
 		color: var(--fg);
 		box-shadow:
@@ -93,7 +93,6 @@ import Icon from './Icon.astro'
 
 	.compose::backdrop {
 		background: rgba(0, 0, 0, 0.45);
-		backdrop-filter: blur(6px);
 	}
 
 	@keyframes compose-in {
@@ -139,9 +138,8 @@ import Icon from './Icon.astro'
 		gap: 0.45rem;
 		min-width: 0;
 		padding: 0.2rem 0.75rem 0.2rem 0.2rem;
-		border-radius: 9999px;
+		border-radius: 0.375rem;
 		background: var(--glass-bg);
-		box-shadow: var(--glass-shadow);
 		color: var(--fg);
 		font-size: 0.8125rem;
 		font-weight: 500;
@@ -151,7 +149,7 @@ import Icon from './Icon.astro'
 	.compose__chip img {
 		width: 1.35rem;
 		height: 1.35rem;
-		border-radius: 50%;
+		border-radius: 0.25rem;
 		object-fit: cover;
 	}
 
@@ -167,7 +165,7 @@ import Icon from './Icon.astro'
 		height: 2.25rem;
 		flex-shrink: 0;
 		border: none;
-		border-radius: 9999px;
+		border-radius: 0.5rem;
 		background: var(--field-bg);
 		color: var(--fg-muted);
 		cursor: pointer;
@@ -192,7 +190,7 @@ import Icon from './Icon.astro'
 		flex-direction: column;
 		gap: 0.2rem;
 		padding: 0.7rem 1rem 0.75rem;
-		border-radius: 1.25rem;
+		border-radius: 0.5rem;
 		background: var(--field-bg);
 		box-shadow: inset 0 0 0 1px transparent;
 		cursor: text;
@@ -270,7 +268,7 @@ import Icon from './Icon.astro'
 
 	@media (max-width: 560px) {
 		.compose {
-			border-radius: 1.6rem;
+			border-radius: 0.875rem;
 		}
 
 		.compose__window {

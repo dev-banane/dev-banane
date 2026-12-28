@@ -4,13 +4,14 @@ import { socials, sourceUrl } from '../data/site'
 
 interface Props {
 	width?: string
+	framed?: boolean
 }
 
-const { width = '48rem' } = Astro.props
+const { width = '48rem', framed = false } = Astro.props
 const year = new Date().getFullYear()
 ---
 
-<footer class="footer">
+<footer class:list={['footer', framed && 'footer--framed band']}>
 	<div class="footer__inner" style={`--footer-width:${width}`}>
 		<span class="footer__copy">© {year} Jakob Pütz</span>
 
@@ -60,8 +61,19 @@ const year = new Date().getFullYear()
 		white-space: nowrap;
 	}
 
+	.footer--framed {
+		margin-top: 3.5rem;
+		padding: 0;
+	}
+
+	.footer--framed .footer__inner {
+		max-width: none;
+		padding: 1rem var(--pad);
+		border-top: 0;
+	}
+
 	.footer__copy {
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		color: var(--fg-dim);
 	}
 
@@ -77,7 +89,7 @@ const year = new Date().getFullYear()
 	}
 
 	.footer__links a {
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		color: var(--fg-muted);
 		transition: color var(--dur-fast) var(--ease-out);
 	}
@@ -93,7 +105,7 @@ const year = new Date().getFullYear()
 		place-items: center;
 		width: 2rem;
 		height: 2rem;
-		border-radius: 9999px;
+		border-radius: 0.5rem;
 		color: var(--fg-muted);
 		transition:
 			color var(--dur-fast) var(--ease-out),
@@ -109,9 +121,14 @@ const year = new Date().getFullYear()
 		background: var(--glass-bg);
 	}
 
-	@media (max-width: 480px) {
-		.footer__links {
-			display: none;
+	@media (max-width: 520px) {
+		.footer__inner {
+			flex-direction: column-reverse;
+			align-items: stretch;
+		}
+
+		.footer__nav {
+			justify-content: space-between;
 		}
 	}
 </style>

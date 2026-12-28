@@ -8,6 +8,7 @@ export type Project = {
   slug: string;
   title: string;
   tagline: string;
+  short: string;
   summary: string[];
   period?: string;
   role: string;
@@ -27,6 +28,7 @@ export const projects: Project[] = [
     slug: 'pfcontrol',
     title: 'PFControl',
     tagline: 'Air traffic control strip management, built for virtual controllers. No longer active.',
+    short: 'Flight strips for virtual air traffic controllers. No longer active.',
     summary: [
       "PFControl was an electronic flight strip platform for virtual air traffic controllers. I started it at 15 because the tools controllers were using were spreadsheets and shared documents, and none of them understood what a strip actually is.",
       'It grew into a real product: over 12,000 registered users, around 500 daily actives, and a controller-facing UI that had to stay responsive while a dozen people edited the same board. The platform is no longer active, but the code is still on GitHub.',
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     slug: 'cephie',
     title: 'Cephie Studios',
     tagline: 'The studio the rest of it runs on. Cephie Cloud puts every product behind one sign-in.',
+    short: 'The studio behind my aviation tools, all under one sign-in.',
     summary: [
       'Cephie Studios is where the infrastructure behind my other projects lives. It designs and runs production software for communities that need serious tooling rather than a weekend script that nobody maintains.',
       'Cephie Cloud merges what used to be four separate apps (the marketing site, the PFConnect bot dashboard, Snap image hosting, and the developer and admin dashboards) into one Vite + React app served by a small Go server. One Discord sign-in gets you Server Setup for the bot, your Media library, and API keys under Developers.',
@@ -83,6 +86,7 @@ export const projects: Project[] = [
     slug: 'neoomsi',
     title: 'neoOMSI',
     tagline: 'OMSI 2, rebuilt for modern systems: your existing maps, buses and scripts on a new 64-bit engine.',
+    short: 'The bus simulator OMSI 2, rebuilt on a 64-bit engine.',
     summary: [
       "neoOMSI is a free, community-driven reimplementation of the bus simulator OMSI 2. It loads maps, buses and scripts straight from your own OMSI 2 install and runs them on a new multithreaded 64-bit engine written in Rust, rendering through wgpu on DirectX 12, Vulkan or Metal. That means no more 32-bit memory ceiling, and builds for Windows, macOS and Linux.",
       "I'm part of the development team. I built neoomsi.com, the project's website and documentation portal: a React and Tailwind app prerendered by Vite and served from a Cloudflare Worker. In the engine itself I work on gameplay features that go beyond the original game.",
@@ -103,6 +107,7 @@ export const projects: Project[] = [
     slug: 'fsd',
     title: 'FSD + WebEye',
     tagline: 'A classic flight-sim network server, brought back to life with a live traffic map.',
+    short: 'A classic flight-sim server with a live traffic map.',
     summary: [
       "FSD is the server behind the classic flight-sim multiplayer networks: pilots and controllers connect over raw TCP and see each other in real time. Starting from the last public copy of the source, I containerized it, fixed its live METAR download and TCP handling, and made every setting configurable through environment variables.",
       'On top of it I built WebEye, a live map shipped as a single Go binary with an embedded Vue 3 and Leaflet frontend. It reads the server\'s whazzup feed and draws traffic, controllers and their sectors, with a flight-level filter and recent position history.',
@@ -125,6 +130,7 @@ export const projects: Project[] = [
     slug: 'toonscope',
     title: 'ToonScope',
     tagline: 'Compiles a codebase into a token-cheap map so AI agents stop re-reading whole files.',
+    short: 'A codebase map that saves AI agents tokens.',
     summary: [
       'ToonScope compiles a codebase into a `.toon/` folder of YAML: each file\'s exports, function signatures, types, and the import graph. Point an agent at that instead of the source tree, and "what does this export, and who calls it?" costs a few hundred tokens instead of a full file read.',
       "It's static analysis via tree-sitter WASM grammars, not an LLM call per file, so it works with no API key and nothing leaves the machine. Against its own 42-file source it cuts the tokens an agent needs by roughly two-thirds.",
@@ -151,6 +157,7 @@ export const projects: Project[] = [
     slug: 'weavay',
     title: 'Weavay',
     tagline: 'An email client that threads your mail into real conversations instead of isolated messages.',
+    short: 'An email client that turns threads into conversations.',
     summary: [
       'Weavay is an email client that stops treating messages as isolated items. It connects every thread to the people it touches, so mail reads like an actual conversation instead of a pile of separate messages.',
       'I built Weavay because I wanted my own alternative to Google Workspace, since I manage multiple domains and projects that each need their own mailbox.',
@@ -169,6 +176,7 @@ export const projects: Project[] = [
     slug: 'petal',
     title: 'Petal',
     tagline: 'A unified AI workspace, developed from the ground up.',
+    short: 'An AI workspace, built from the ground up.',
     summary: [
       'Petal pulls the models, the context and the conversation into one place instead of scattering them across half a dozen tabs. I am building it from the ground up rather than wrapping an existing chat UI.',
       'It is the project I am spending most of my time on right now, and I am currently raising to take it further.',
@@ -188,6 +196,7 @@ export const projects: Project[] = [
     slug: 'userscriptsplus',
     title: 'Userscripts+',
     tagline: 'A userscript manager for Chrome with a security recon toolkit in the side panel.',
+    short: 'A userscript manager with a security toolkit.',
     summary: [
       'Userscripts+ is a Manifest V3 Chrome extension that runs classic `==UserScript==` scripts unchanged, with a CodeMirror editor, templates, the GM_* API and automatic update checks.',
       "The side panel also inspects whatever site you're on: missing security headers, DNS records, subdomains from certificate transparency logs, editable cookies and storage, an exposed-path probe and a JWT decoder. A network tab captures fetch and XHR traffic, lets you edit a JSON or CSS response inline, and turns that edit into a userscript that replays it.",
@@ -210,6 +219,7 @@ export const projects: Project[] = [
     slug: 'acserver',
     title: 'AC Server',
     tagline: 'A private Assetto Corsa server with an admin dashboard and a live 2D and 3D map.',
+    short: 'An Assetto Corsa server with a live 3D map.',
     summary: [
       "A self-hosted Assetto Corsa racing server for friends. The admin dashboard picks from 180+ cars and 45+ track layouts and writes acServer's config for you, keeping the entry list, client limit and car whitelist in sync (acServer silently drops cars when they drift) and refusing grids bigger than the track's pit boxes.",
       "The public map turns the server's UDP telemetry into a WebSocket stream and draws every car on track in 2D or a three.js 3D view, with trails, a heatmap and a leaderboard. A PowerShell pipeline turns a downloaded mod archive into every asset the server and map need in one command.",
@@ -232,6 +242,7 @@ export const projects: Project[] = [
     slug: 'tools',
     title: 'Tools',
     tagline: 'The dev tabs I kept reopening, rebuilt without the ads and sign-up walls.',
+    short: 'The dev tabs I kept reopening, without the ads.',
     summary: [
       'A small toolbox of the tabs I kept reopening: subdomain enumeration across CT logs and passive DNS (plus an HTTP/sitemap crawl for hosts hiding behind a reverse proxy), DNS lookups across global resolvers, security header grading, IP geolocation, and a handful of generators.',
       "It's a Cloudflare Worker fronting a React app - no accounts, no ads, and no rate-limited free tier asking for a credit card.",
@@ -253,6 +264,7 @@ export const projects: Project[] = [
     slug: 'devjakob',
     title: 'devjakob.com',
     tagline: 'This site. Astro on Cloudflare Workers, with comments and voting.',
+    short: 'This site, running on Cloudflare Workers.',
     summary: [
       'My own corner of the internet. Posts live as markdown in R2, comments and votes in D1, GitHub OAuth for identity, and Workers AI handling moderation.',
       'It renders on demand at the edge, which keeps the view counts and comment threads honest without giving up the speed of a static site.',

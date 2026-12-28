@@ -1,0 +1,95 @@
+---
+interface Props {
+	scene?: 'beach' | 'evening' | 'coast'
+	size?: 'tall' | 'short'
+}
+
+const { scene = 'beach', size = 'tall' } = Astro.props
+
+const scenes = {
+	beach: {
+		focus: '0.45,0.48',
+		water: '0,0.56,0.46,0.9',
+		dark: { src: 'beach-sunset', ramp: '#08080a,#132c3b,#c2603f,#ffd9a0' },
+		light: { src: 'beach-midday', ramp: '#0f1a1c,#1f5a5c,#6fb3b0,#e9f3f1' },
+	},
+	evening: {
+		focus: '0.45,0.47',
+		water: '0,0.56,0.5,0.9',
+		dark: { src: 'beach-silver', ramp: '#08080a,#10283a,#2d6c86,#a9d3da' },
+		light: { src: 'beach-morning', ramp: '#13202e,#2b5577,#86b4d3,#eef5fa' },
+	},
+	coast: {
+		focus: '0.5,0.5',
+		water: '0,0.615,0.5,0.72',
+		dark: { src: 'coast', ramp: '#08080a,#3a2340,#c4566a,#ffc79a' },
+		light: { src: 'coast', ramp: '#2a1c38,#8d4668,#eb9a86,#fff0e2' },
+	},
+}
+
+const { focus, water, dark, light } = scenes[scene]
+---
+
+<div
+	class:list={['landscape', `landscape--${size}`]}
+	data-landscape
+	data-focus={focus}
+	data-water={water}
+	data-fade={size === 'tall' ? 0.22 : 0.35}
+	aria-hidden="true"
+>
+	<canvas data-theme="dark" data-src={`/assets/scenes/${dark.src}.webp`} data-ramp={dark.ramp}
+	></canvas>
+	<canvas data-theme="light" data-src={`/assets/scenes/${light.src}.webp`} data-ramp={light.ramp}
+	></canvas>
+</div>
+
+<style>
+	.landscape {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.landscape--tall {
+		height: clamp(12rem, 38vh, 21rem);
+	}
+
+	.landscape--short {
+		height: clamp(11rem, 30vh, 17rem);
+	}
+
+	canvas {
+		position: absolute;
+		top: 0;
+		left: 0;
+		image-rendering: pixelated;
+		opacity: 0;
+		transition: opacity 400ms steps(4);
+	}
+
+	canvas[data-ready] {
+		opacity: 1;
+	}
+
+	:global(html[data-theme='dark']) canvas[data-theme='light'],
+	:global(html[data-theme='light']) canvas[data-theme='dark'] {
+		visibility: hidden;
+	}
+</style>
+
+<script>
+	import { mountDither } from '../lib/dither'
+
+	let cleanups: (() => void)[] = []
+
+	document.addEventListener('astro:page-load', () => {
+		cleanups.forEach((cleanup) => cleanup())
+		cleanups = [...document.querySelectorAll<HTMLElement>('[data-landscape]')].map(mountDither)
+	})
+
+	document.addEventListener('astro:before-swap', () => {
+		cleanups.forEach((cleanup) => cleanup())
+		cleanups = []
+	})
+</script>

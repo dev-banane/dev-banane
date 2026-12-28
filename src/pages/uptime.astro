@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Landscape from '../components/Landscape.astro'
 import TopBar from '../components/TopBar.astro'
 import Footer from '../components/Footer.astro'
 import Uptime from '../components/Uptime.astro'
@@ -11,11 +12,12 @@ const description =
 ---
 
 <Layout title="Uptime · Jakob Pütz" description={description} canonical={canonical}>
-	<TopBar />
+	<Landscape scene="evening" size="short" />
+	<TopBar width="48rem" />
 
 	<div class="page">
 		<div class="inner">
-			<h1 class="title" data-enter style="--d:0">Uptime</h1>
+			<h1 class="page-title" data-enter style="--d:0">Uptime</h1>
 			<p class="subtitle" data-enter style="--d:1">
 				Every project is probed every 5 minutes from Cloudflare's edge. Bars show the
 				last 90 days, one cell per day.
@@ -32,32 +34,26 @@ const description =
 		</div>
 	</div>
 
-	<Footer width="40rem" />
+	<Footer width="48rem" />
 </Layout>
 
 <style>
 	.page {
-		min-height: 100vh;
-		padding: 3rem 1.5rem 5rem;
+		min-height: 60vh;
+		padding: 2rem 1.5rem 5rem;
 	}
 
 	.inner {
 		width: 100%;
-		max-width: 40rem;
+		max-width: 48rem;
 		margin: 0 auto;
 	}
 
-	.title {
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
-		color: var(--fg);
-	}
 
 	.subtitle {
-		margin-top: 0.5rem;
-		font-size: 0.9375rem;
+		margin-top: 0.9rem;
+		max-width: 36rem;
+		font-size: 1.0625rem;
 		line-height: 1.6;
 		color: var(--fg-muted);
 	}

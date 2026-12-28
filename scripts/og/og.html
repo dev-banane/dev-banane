@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=block"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=block"
 			rel="stylesheet"
 		/>
 		<style>
@@ -13,145 +13,105 @@
 				box-sizing: border-box;
 			}
 
-			html,
 			body {
+				position: relative;
 				width: 1200px;
 				height: 630px;
 				overflow: hidden;
-			}
-
-			body {
-				position: relative;
-				font-family: 'Inter', system-ui, sans-serif;
+				font-family: 'Geist', system-ui, sans-serif;
 				-webkit-font-smoothing: antialiased;
-				background: #0f0f0f;
-				color: #e4e4e7;
+				background: #08080a;
+				color: #f0efee;
 			}
 
-			.text {
+			canvas {
 				position: absolute;
-				left: 80px;
-				top: 50%;
-				width: 580px;
-				transform: translateY(-50%);
+				top: 0;
+				left: 0;
+				width: 1200px;
+				height: 400px;
+				image-rendering: pixelated;
 			}
 
 			.id {
+				position: absolute;
+				left: 72px;
+				bottom: 56px;
 				display: flex;
 				align-items: center;
-				gap: 26px;
+				gap: 32px;
 			}
 
 			.avatar {
-				width: 92px;
-				height: 92px;
-				border-radius: 50%;
+				width: 132px;
+				height: 132px;
+				border-radius: 28px;
 				object-fit: cover;
-				flex-shrink: 0;
-				border: 1px solid rgba(255, 255, 255, 0.14);
 			}
 
 			h1 {
-				font-size: 64px;
-				font-weight: 650;
-				letter-spacing: -0.035em;
-				line-height: 1.05;
-				color: #fafafa;
+				font-size: 96px;
+				font-weight: 600;
+				letter-spacing: -0.05em;
+				line-height: 1;
 			}
 
-			.role {
-				margin-top: 30px;
-				font-size: 26px;
-				color: #a1a1aa;
-			}
-
-			.line {
-				margin-top: 22px;
-				font-size: 22px;
-				line-height: 1.55;
-				color: #71717a;
-			}
-
-			.line b {
-				color: #d4d4d8;
-				font-weight: 500;
-			}
-
-			.grid {
-				position: absolute;
-				left: 690px;
-				top: -150px;
-				display: flex;
-				gap: 18px;
-				transform: rotate(-8deg);
-				transform-origin: top left;
-			}
-
-			.col {
-				display: flex;
-				flex-direction: column;
-				gap: 18px;
-			}
-
-			.col + .col {
-				margin-top: 89px;
-			}
-
-			.frame {
-				width: 256px;
-				height: 160px;
-				border-radius: 12px;
-				overflow: hidden;
-				border: 1px solid rgba(255, 255, 255, 0.14);
-				background: #18181b;
-				box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.9);
-			}
-
-			.frame img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: top center;
-				display: block;
-			}
-
-			.fade {
-				position: absolute;
-				inset: 0 auto 0 620px;
-				width: 120px;
-				background: linear-gradient(90deg, #0f0f0f, transparent);
+			p {
+				margin-top: 14px;
+				font-size: 32px;
+				line-height: 1.2;
+				color: #a5a09d;
 			}
 		</style>
 	</head>
 	<body>
-		<div class="text">
-			<div class="id">
-				<img class="avatar" src="../../public/assets/avatar.jpg" alt="" />
+		<canvas width="300" height="100"></canvas>
+		<div class="id">
+			<img class="avatar" src="../../public/assets/avatar.jpg" alt="" />
+			<div>
 				<h1>Jakob Pütz</h1>
+				<p>Full-stack developer in Aachen, Germany</p>
 			</div>
-			<p class="role">Full-stack developer from Aachen, Germany</p>
-			<p class="line">
-				Creator of <b>PFControl</b>, 12,000+ users.<br />Building <b>Weavay</b> and
-				<b>Petal</b>.
-			</p>
 		</div>
 
-		<div class="grid">
-			<div class="col">
-				<div class="frame"><img src="../../public/assets/work/acserver.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/toonscope.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/pfcontrol.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/weavay.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/userscriptsplus.webp" alt="" /></div>
-			</div>
-			<div class="col">
-				<div class="frame"><img src="../../public/assets/work/tools.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/cephie.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/fsd.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/petal.webp" alt="" /></div>
-				<div class="frame"><img src="../../public/assets/work/devjakob.webp" alt="" /></div>
-			</div>
-		</div>
-		<div class="fade"></div>
+		<script>
+			const RAMP = ['#08080a', '#132c3b', '#c2603f', '#ffd9a0'].map((hex) =>
+				[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+			)
+			const FOCUS = 0.48
+			const FADE = 0.2
+
+			function threshold(x, y) {
+				let v = 0
+				for (let i = 0; i < 3; i++) {
+					const a = (x >> i) & 1
+					const b = (y >> i) & 1
+					v |= ((a ^ b) << (5 - 2 * i)) | (b << (4 - 2 * i))
+				}
+				return (v + 0.5) / 64
+			}
+
+			const canvas = document.querySelector('canvas')
+			const { width, height } = canvas
+			const ctx = canvas.getContext('2d')
+			const image = new Image()
+			image.onload = () => {
+				const h = (image.naturalHeight * width) / image.naturalWidth
+				ctx.imageSmoothingQuality = 'high'
+				ctx.drawImage(image, 0, Math.max(height - h, height / 2 - h * FOCUS), width, h)
+				const frame = ctx.getImageData(0, 0, width, height)
+				for (let y = 0; y < height; y++) {
+					const keep = Math.min(1, (height - y - 1) / (height * FADE))
+					for (let x = 0; x < width; x++) {
+						const i = (y * width + x) * 4
+						const t = threshold(x, y)
+						const level = keep < t ? 0 : Math.floor((frame.data[i] / 255) * 3 + t)
+						frame.data.set(RAMP[Math.min(3, level)], i)
+					}
+				}
+				ctx.putImageData(frame, 0, 0)
+			}
+			image.src = '../../public/assets/scenes/beach-sunset.webp'
+		</script>
 	</body>
 </html>

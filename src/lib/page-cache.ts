@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers'
+import buildId from 'virtual:build-id'
 
 const GENERATION_KEY = 'pagecache:generation'
 const GENERATION_MEMO_MS = 15_000
@@ -41,6 +42,7 @@ export async function cachedPage(
 
 	const key = new URL(request.url)
 	key.searchParams.set('__gen', await generation())
+	key.searchParams.set('__build', buildId)
 	const cacheKey = new Request(key.toString(), { method: 'GET' })
 
 	const hit = await cache.match(cacheKey)

@@ -17,7 +17,8 @@
     "deploy:chat-cleanup": "wrangler deploy --config workers/chat-cleanup/wrangler.jsonc",
     "deploy:uptime": "wrangler deploy --config workers/uptime/wrangler.jsonc",
     "icons": "node scripts/generate-icons.mjs && node scripts/generate-tech-icons.mjs",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "readme": "node scripts/generate-readme.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.6.1",

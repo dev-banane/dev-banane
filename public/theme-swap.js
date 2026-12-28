@@ -3,5 +3,5 @@ document.addEventListener('astro:before-swap', function (e) {
 	if (!theme) return
 	e.newDocument.documentElement.setAttribute('data-theme', theme)
 	var meta = e.newDocument.getElementById('theme-color-meta')
-	if (meta) meta.content = theme === 'dark' ? '#0f0f0f' : '#ffffff'
+	if (meta) meta.content = theme === 'dark' ? '#08080a' : '#ffffff'
 })
