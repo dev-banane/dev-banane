@@ -21,10 +21,15 @@ const { project } = Astro.props as { project: Project }
 const highlights = project.highlights
 
 const canonical = `https://devjakob.com/work/${project.slug}`
-const description = `${project.title}. ${project.tagline} Built by Jakob Pütz.`
+const credit = project.owner
+	? `Jakob Pütz helped develop it. Now part of ${project.owner}.`
+	: 'Built by Jakob Pütz.'
+const description = `${project.title}. ${project.tagline} ${credit}`
 const ogImage = project.cover
 	? `https://devjakob.com${project.cover}`
 	: 'https://devjakob.com/assets/avatar.jpg'
+
+const person = { '@type': 'Person', name: 'Jakob Pütz', url: 'https://devjakob.com' }
 
 const projectSchema = {
 	'@context': 'https://schema.org',
@@ -33,7 +38,9 @@ const projectSchema = {
 	description,
 	url: canonical,
 	image: ogImage,
-	author: { '@type': 'Person', name: 'Jakob Pütz', url: 'https://devjakob.com' },
+	...(project.owner
+		? { contributor: person, publisher: { '@type': 'Organization', name: project.owner } }
+		: { author: person }),
 	keywords: project.stack.join(', '),
 	inLanguage: 'en',
 	...(project.links?.length ? { sameAs: project.links.map((l) => l.href) } : {}),
