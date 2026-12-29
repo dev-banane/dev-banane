@@ -2,10 +2,7 @@
 import Icon from './Icon.astro'
 import { featuredProjects } from '../data/projects'
 
-const SHOWN = ['kclouds-kwater', 'weavay', 'expermint', 'pfcontrol', 'cephie', 'neoomsi', 'acserver', 'fsd']
-
-const shown = SHOWN.flatMap((slug) => featuredProjects.find((p) => p.slug === slug) ?? [])
-const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
+const WITH_PICTURE = 8
 ---
 
 <section class="band work" id="work" aria-labelledby="work-heading">
@@ -13,7 +10,7 @@ const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
 
 	<ul class="grid">
 		{
-			[...shown, ...rest].map((project, i) => (
+			featuredProjects.map((project, i) => (
 				<li class="slot">
 					<a href={`/work/${project.slug}`} class="cell" data-astro-prefetch>
 						<div class="cell__text">
@@ -23,7 +20,7 @@ const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
 							</h3>
 							<p class="cell__short">{project.short}</p>
 						</div>
-						{i < shown.length && project.cover && (
+						{i < WITH_PICTURE && project.cover && (
 							<div class="cell__shot">
 								<img
 									src={project.cover}
