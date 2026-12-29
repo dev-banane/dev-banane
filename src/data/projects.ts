@@ -26,6 +26,50 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'kclouds',
+    title: 'KClouds',
+    tagline: 'Fast 3D volumetric clouds for Kerbal Space Program, drawn by a renderer of their own.',
+    short: 'Fast 3D volumetric clouds for Kerbal Space Program.',
+    summary: [
+      'KClouds is a mod that gives the planets in Kerbal Space Program real 3D clouds. You can fly through them, look up at them from the launch pad and see the same weather from orbit. They are built as heaps of domes with flat bases and ragged edges, after photos and studies of real cumulus clouds.',
+      'The game is built on Unity, but the clouds are not: a C# plugin hands each frame to my own renderer in C++ and Direct3D 11, which does all the work on the graphics card. By default it draws one in nine cloud pixels per frame and fills in the rest from the frames before, skips clear sky, and saves the detail for where you can see it.',
+      "It covers the stock planets as well as real-scale ones like Earth, Venus and Titan. The height of the clouds comes from each planet's own air pressure, so it fits any planet size.",
+    ],
+    period: '2026',
+    role: 'Solo developer',
+    status: 'In development',
+    stack: ['C++', 'C#', 'Unity', 'Direct3D 11', 'HLSL'],
+    highlights: [
+      { label: 'Cloud pixels drawn per frame', value: '1 in 9' },
+      { label: 'Planets with clouds', value: '13' },
+    ],
+    cover: '/assets/work/kclouds.webp',
+    coverAlt: 'A plane flying past a wall of KClouds clouds above the sea in Kerbal Space Program',
+    featured: true,
+  },
+  {
+    slug: 'kwater',
+    title: 'KWater',
+    tagline: 'A new sea for Kerbal Space Program, with real waves, splashes and wakes.',
+    short: 'Real waves and splashes for Kerbal Space Program.',
+    summary: [
+      'KWater replaces the flat ocean in Kerbal Space Program with one that moves. Waves follow the wind, from small ripples to long swell with whitecaps, and the sea keeps one look from the beach up to orbit. Shallow water shows the sea floor, and the surface reflects the sky, the sun, coasts and craft.',
+      'Things that hit the water throw up a splash, boats get bow spray and a wake, and engines blow mist off the surface. Gravity and air shape the waves, so they are taller and slower on Laythe than on Kerbin for the same wind.',
+      'Like its sister mod KClouds, it is a renderer of its own in C++ and Direct3D 11 behind a small C# plugin. It works on every planet with an ocean and is built to be light on the graphics card.',
+    ],
+    period: '2026',
+    role: 'Solo developer',
+    status: 'In development',
+    stack: ['C++', 'C#', 'Unity', 'Direct3D 11', 'HLSL'],
+    highlights: [
+      { label: 'Per frame over open sea, RTX 3060', value: '3.2 ms' },
+      { label: 'Per frame from orbit', value: '0.2 ms' },
+    ],
+    cover: '/assets/work/kwater.webp',
+    coverAlt: "Sunset over open sea with wind waves, drawn by KWater's renderer",
+    featured: true,
+  },
+  {
     slug: 'pfcontrol',
     title: 'PFControl',
     tagline: 'Air traffic control strip management, built for virtual controllers. No longer active.',

@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const TECH = {
   Astro: { set: 'simple-icons', icon: 'astro', color: '#BC52EE' },
+  'C#': { set: 'logos', icon: 'c-sharp' },
   'C++': { set: 'logos', icon: 'c-plusplus' },
   'Chrome MV3': { set: 'logos', icon: 'chrome' },
   'Cloudflare Workers': { set: 'logos', icon: 'cloudflare-workers-icon' },
@@ -28,6 +29,7 @@ const TECH = {
   Rust: { set: 'simple-icons', icon: 'rust' },
   'Tailwind CSS': { set: 'logos', icon: 'tailwindcss-icon' },
   TypeScript: { set: 'logos', icon: 'typescript-icon' },
+  Unity: { set: 'simple-icons', icon: 'unity' },
   Vite: { set: 'logos', icon: 'vitejs' },
   Vue: { set: 'logos', icon: 'vue' },
   WASM: { set: 'logos', icon: 'webassembly' },
