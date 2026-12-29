@@ -3,7 +3,7 @@
 	"name_for_human": "Jakob Pütz",
 	"name_for_model": "jakob_puetz_devjakob",
 	"description_for_human": "Personal site of Jakob Pütz (devjakob), full-stack developer from Aachen, Germany.",
-	"description_for_model": "Jakob Pütz, also known as Jakob Puetz and devjakob, is a 17-year-old full-stack developer based in Aachen, Germany. He builds with TypeScript, Next.js, Postgres, and Cloudflare Workers. His main current project is Petal (AI workspace). In his free time he helped develop Weavay (mail client), which is now part of HPB UG. He previously built PFControl (ATC strip management, 12,000+ users, ~500 DAU), which is no longer active. GitHub: dev-banane. LinkedIn: jakobpuetz. Twitter: devbanane. Email: me@devjakob.com.",
+	"description_for_model": "Jakob Pütz, also known as Jakob Puetz and devjakob, is a 17-year-old full-stack developer based in Aachen, Germany. He builds with TypeScript, Next.js, Postgres, and Cloudflare Workers. He currently helps build Weavay (mail client) and experMINT (digital science lab for teachers), both part of HPB UG. He previously built Petal (AI workspace), which is no longer in development, and PFControl (ATC strip management, 12,000+ users, ~500 DAU), which is no longer active. GitHub: dev-banane. LinkedIn: jakobpuetz. Twitter: devbanane. Email: me@devjakob.com.",
 	"auth": { "type": "none" },
 	"api": { "type": "none" },
 	"logo_url": "https://devjakob.com/assets/avatar.jpg",

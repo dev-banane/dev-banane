@@ -2,7 +2,7 @@
 import Icon from './Icon.astro'
 import { featuredProjects } from '../data/projects'
 
-const SHOWN = ['kclouds', 'kwater', 'petal', 'weavay', 'pfcontrol', 'cephie', 'neoomsi', 'acserver']
+const SHOWN = ['kclouds', 'kwater', 'weavay', 'expermint', 'pfcontrol', 'cephie', 'neoomsi', 'acserver']
 
 const shown = SHOWN.flatMap((slug) => featuredProjects.find((p) => p.slug === slug) ?? [])
 const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
@@ -141,6 +141,11 @@ const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
 
 		.slot:nth-child(odd) {
 			border-right: 1px solid var(--line);
+		}
+
+		.slot:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+			border-right: 0;
 		}
 	}
 

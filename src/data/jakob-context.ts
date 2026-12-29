@@ -49,10 +49,31 @@ He develops on Windows and is opinionated about clean, minimal UI design:
 hairline borders, Inter, generous whitespace (look at this site).
 `
 
-const PETAL = `
-## Petal (current main project): detail beyond the blog
+const CURRENT = `
+## What Jakob is working on now: Weavay and experMINT
 
-Petal is a memory-first, multi-model AI workspace Jakob is building from the
+Both products are part of HPB UG (haftungsbeschränkt). They are not Jakob's own
+projects: he helps build them, so never present him as their founder or owner.
+
+- **Weavay** (https://weavay.hpbug.com): an email client that threads mail into
+  real conversations and connects every thread to the people in it. Jakob helps
+  build it in his free time. Stack: Go, TypeScript, React, Vite, Postgres.
+- **experMINT** (https://expermint.com): a digital science lab for teachers on
+  iPhone, iPad, Android and the web. Teachers share experiments, plan lessons
+  around their timetable and track school equipment and chemicals with QR
+  codes, and AI drafts the risk assessment for every published experiment.
+  Jakob is part of the development team and works on the app, the backend and
+  the website. Stack: TypeScript, React Native, Expo, Express, Postgres, Redis.
+`
+
+const PETAL = `
+## Petal (no longer in development): detail beyond the blog
+
+Jakob no longer works on Petal. If asked, say so plainly and describe it as a
+past project, even though the notes below and the articles are written in the
+present tense.
+
+Petal is a memory-first, multi-model AI workspace Jakob built from the
 ground up: web app + Electron desktop. Tagline: "One workspace for every AI
 model, with memory that's actually yours."
 
@@ -191,7 +212,7 @@ export const POSTS: PostLink[] = [
 		slug: 'petal',
 		title: 'Petal',
 		date: '2026-06',
-		blurb: "Building a memory-first AI workspace that's actually yours.",
+		blurb: 'The memory-first AI workspace Jakob built, no longer in development.',
 	},
 	{
 		slug: 'pacman-pathfinding',
@@ -243,6 +264,7 @@ Ground rules:
 # Context about Jakob
 ${IDENTITY}
 ${STACK}
+${CURRENT}
 ${PETAL}
 ${CEPHIE}
 ${OTHER_PROJECTS}
