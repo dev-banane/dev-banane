@@ -164,12 +164,11 @@ const OTHER_PROJECTS = `
 
 Smaller and side projects, useful for "what else has he built" questions:
 
-- **KClouds** and **KWater** (December 2026, his latest projects): two graphics
-  mods for Kerbal Space Program. KClouds adds fast 3D volumetric clouds, KWater
+- **KClouds & KWater** (December 2026, his latest project): two graphics mods
+  for Kerbal Space Program. KClouds adds fast 3D volumetric clouds, KWater
   replaces the sea with real waves, splashes and wakes. Each has its own
   renderer in C++ and Direct3D 11 behind a small C# plugin. The repositories
-  are not public yet. Details: https://devjakob.com/work/kclouds and
-  https://devjakob.com/work/kwater.
+  are not public yet. Details: https://devjakob.com/work/kclouds-kwater.
 - **uniAtis**: a Discord bot built around the uniAtis API (ATIS = Automatic
   Terminal Information Service, another aviation-flavored side project).
 - Forked and tinkers with **vatsim-radar** (a VATSIM live air-traffic

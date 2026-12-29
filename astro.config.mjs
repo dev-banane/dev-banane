@@ -13,6 +13,10 @@ const buildId = {
 export default defineConfig({
   site: 'https://devjakob.com',
   adapter: cloudflare(),
+  redirects: {
+    '/work/kclouds': '/work/kclouds-kwater',
+    '/work/kwater': '/work/kclouds-kwater',
+  },
   build: {
     format: 'file',
   },

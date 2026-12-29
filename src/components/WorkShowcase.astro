@@ -2,7 +2,7 @@
 import Icon from './Icon.astro'
 import { featuredProjects } from '../data/projects'
 
-const SHOWN = ['kclouds', 'kwater', 'weavay', 'expermint', 'pfcontrol', 'cephie', 'neoomsi', 'acserver']
+const SHOWN = ['kclouds-kwater', 'weavay', 'expermint', 'pfcontrol', 'cephie', 'neoomsi', 'acserver', 'fsd']
 
 const shown = SHOWN.flatMap((slug) => featuredProjects.find((p) => p.slug === slug) ?? [])
 const rest = featuredProjects.filter((p) => !SHOWN.includes(p.slug))
