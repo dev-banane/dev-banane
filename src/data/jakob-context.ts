@@ -24,8 +24,6 @@ developer APIs and Discord bots for community management and moderation.
 - Currently learning Go and C on the side, on top of his usual TypeScript work.
 - Loves collaborating on open source and is always open to starting a project
   with someone.
-- Keeps a live "now playing" Spotify widget and a "now gaming" Steam widget on
-  his GitHub profile, so he's usually listening to something or mid-game.
 `
 
 const STACK = `

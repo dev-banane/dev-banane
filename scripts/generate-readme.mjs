@@ -1,10 +1,12 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import sharp from 'sharp';
 
+const run = promisify(execFile);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, '.github/readme');
 const temp = mkdtempSync(join(tmpdir(), 'readme-'));
@@ -43,13 +45,25 @@ const themes = {
 };
 
 const projects = [
-  ['petal', 'Petal', 'An AI workspace, built from the ground up.'],
+  ['kclouds-kwater', 'KClouds & KWater', '3D clouds and real waves for Kerbal Space Program.'],
+  ['expermint', 'experMINT', 'A digital science lab for teachers.'],
   ['weavay', 'Weavay', 'An email client that turns threads into conversations.'],
-  ['cephie', 'Cephie Studios', 'My aviation tools, all under one sign-in.'],
   ['neoomsi', 'neoOMSI', 'The bus simulator OMSI 2, rebuilt on a 64-bit engine.'],
-  ['acserver', 'AC Server', 'An Assetto Corsa server with a live 3D map.'],
+  ['petal', 'Petal', 'An AI workspace. No longer in development.'],
+  ['cephie', 'Cephie Studios', 'My aviation tools, all under one sign-in.'],
   ['pfcontrol', 'PFControl', 'Flight strips for virtual ATC. No longer active.'],
+  ['acserver', 'AC Server', 'An Assetto Corsa server with a live 3D map.'],
 ];
+
+const icons = {
+  website: 'globe-02',
+  mail: 'mail-02',
+  linkedin: 'linkedin-01',
+  x: 'new-twitter',
+  discord: 'discord',
+  instagram: 'instagram',
+};
+const PARALLEL = 4;
 
 const CELL = 6;
 const COLS = 280;
@@ -60,17 +74,18 @@ const FOCUS = 0.5;
 const FADE = 0.24;
 const WATER = { x: 0.46, top: 0.56, bottom: 0.9 };
 
-function capture(name, width, height, body) {
+async function capture(name, width, height, body) {
   const html = join(temp, `${name}.html`);
   const png = join(temp, `${name}.png`);
   writeFileSync(
     html,
     `<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=block" rel="stylesheet"><style>*{margin:0;box-sizing:border-box}body{width:${width}px;height:${height}px;overflow:hidden;font-family:Geist,system-ui,sans-serif}</style>${body}`
   );
-  execFileSync(
+  await run(
     chrome,
     [
       '--headless=new',
+      `--user-data-dir=${join(temp, `profile-${name}`)}`,
       '--disable-gpu',
       '--hide-scrollbars',
       '--force-device-scale-factor=1',
@@ -80,8 +95,7 @@ function capture(name, width, height, body) {
       `--window-size=${width},${height}`,
       `--screenshot=${png}`,
       pathToFileURL(html).href,
-    ],
-    { stdio: 'ignore' }
+    ]
   );
   return png;
 }
@@ -99,7 +113,7 @@ function threshold(x, y) {
 async function banner(name, theme) {
   const width = COLS * CELL;
   const height = ROWS * CELL + NAME_HEIGHT;
-  const label = capture(
+  const label = await capture(
     `name-${name}`,
     width,
     height,
@@ -162,7 +176,7 @@ async function banner(name, theme) {
 
 async function tile(name, theme, [slug, title, text]) {
   const cover = pathToFileURL(join(root, `public/assets/work/${slug}.webp`)).href;
-  const png = capture(
+  const png = await capture(
     `${slug}-${name}`,
     828,
     650,
@@ -177,9 +191,23 @@ async function tile(name, theme, [slug, title, text]) {
   await sharp(png).webp({ quality: 86, alphaQuality: 100 }).toFile(join(out, `${slug}-${name}.webp`));
 }
 
-for (const [name, theme] of Object.entries(themes)) {
-  await banner(name, theme);
-  for (const project of projects) await tile(name, theme, project);
+function icon(name, theme, [file, id]) {
+  const { body } = hugeicons.icons[id];
+  writeFileSync(
+    join(out, `icon-${file}-${name}.svg`),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="${theme.fg}">${body}</svg>\n`
+  );
 }
-rmSync(temp, { recursive: true, force: true });
+
+const hugeicons = JSON.parse(
+  readFileSync(join(root, 'node_modules/@iconify-json/hugeicons/icons.json'), 'utf8')
+);
+for (const [name, theme] of Object.entries(themes)) {
+  for (const entry of Object.entries(icons)) icon(name, theme, entry);
+  await banner(name, theme);
+  for (let i = 0; i < projects.length; i += PARALLEL) {
+    await Promise.all(projects.slice(i, i + PARALLEL).map((project) => tile(name, theme, project)));
+  }
+}
+rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 console.log(`Wrote ${out}`);
