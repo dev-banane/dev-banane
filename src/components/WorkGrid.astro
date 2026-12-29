@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro'
+import type { Project } from '../data/projects'
+
+interface Props {
+	projects: Project[]
+	pictures?: number
+}
+
+const { projects, pictures = projects.length } = Astro.props
+---
+
+<ul class="grid">
+	{
+		projects.map((project, i) => (
+			<li class="slot">
+				<a href={`/work/${project.slug}`} class="cell" data-astro-prefetch>
+					<div class="cell__text">
+						<h3 class="cell__title">
+							{project.title}
+							<Icon name="arrow-up-right-01" size={16} class="cell__arrow" />
+						</h3>
+						<p class="cell__short">{project.short}</p>
+					</div>
+					{i < pictures && project.cover && (
+						<div class="cell__shot">
+							<img
+								src={project.cover}
+								alt={project.coverAlt ?? `${project.title} screenshot`}
+								width="1600"
+								height="1000"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+					)}
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+	}
+
+	.slot + .slot {
+		border-top: 1px solid var(--line);
+	}
+
+	.cell {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		transition: background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.cell__text {
+		padding: 1.375rem var(--pad);
+	}
+
+	.cell__title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: 1rem;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		line-height: 1.5;
+		color: var(--fg);
+	}
+
+	.cell__title :global(.cell__arrow) {
+		opacity: 0;
+		transition:
+			opacity var(--dur-fast) var(--ease-out),
+			transform var(--dur) var(--ease-out);
+	}
+
+	.cell__short {
+		margin-top: 0.15rem;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--fg-muted);
+		text-wrap: balance;
+	}
+
+	.cell__shot {
+		height: 13rem;
+		margin: auto -0.75rem -0.75rem var(--pad);
+		overflow: hidden;
+		border: 1px solid var(--border-strong);
+		border-radius: 0.625rem 0 0 0;
+		transition: transform var(--dur-slow) var(--ease-out);
+	}
+
+	.cell__shot img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top left;
+	}
+
+	.cell:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.cell:hover,
+	.cell:focus-visible {
+		background-color: var(--cell-hover);
+	}
+
+	.cell:hover :global(.cell__arrow),
+	.cell:focus-visible :global(.cell__arrow) {
+		opacity: 1;
+		transform: translate(2px, -2px);
+	}
+
+	.cell:hover .cell__shot,
+	.cell:focus-visible .cell__shot {
+		transform: translate(-0.5rem, -0.5rem);
+	}
+
+	@media (min-width: 640px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.slot + .slot:nth-child(2) {
+			border-top: 0;
+		}
+
+		.slot:nth-child(odd) {
+			border-right: 1px solid var(--line);
+		}
+
+		.slot:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+			border-right: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cell__shot,
+		.cell__title :global(.cell__arrow) {
+			transition: none;
+		}
+	}
+</style>

@@ -4,8 +4,7 @@ export const prerender = true
 import Icon from '../../components/Icon.astro'
 import Layout from '../../layouts/Layout.astro'
 import TopBar from '../../components/TopBar.astro'
-import ProjectCover from '../../components/ProjectCover.astro'
-import ProjectCard from '../../components/ProjectCard.astro'
+import WorkGrid from '../../components/WorkGrid.astro'
 import StatusBadge from '../../components/StatusBadge.astro'
 import Uptime from '../../components/Uptime.astro'
 import Footer from '../../components/Footer.astro'
@@ -17,8 +16,6 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props as { project: Project }
-
-const highlights = project.highlights
 
 const canonical = `https://devjakob.com/work/${project.slug}`
 const credit = project.owner
@@ -64,242 +61,249 @@ const primaryLabel =
 	ogImage={ogImage}
 	schema={projectSchema}
 >
-	<TopBar href="/#work" label="All work" width="48rem" />
+	<div class="frame">
+		<div class="frame__col">
+			<TopBar href="/#work" label="All work" />
 
-	<div class="page">
-		<div class="inner">
-			<header class="head">
-				<div class="title-row" data-enter style="--d:0">
-					<h1 class="page-title">{project.title}</h1>
-					<StatusBadge status={project.status} />
-				</div>
-				<p class="subline" data-enter style="--d:1">
-					{project.role}
-					{project.period && ` · ${project.period}`}
-				</p>
-				<p class="tagline" data-enter style="--d:2">{project.tagline}</p>
-
-				{
-					hasLinks && (
-						<nav class="links" aria-label="Project links" data-enter style="--d:3">
-							{primaryLink && (
-								<a
-									href={primaryLink.href}
-									class="btn btn--primary"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{primaryLink.label === 'GitHub' ? (
-										<Icon name="github-01" size={16} />
-									) : null}
-									{primaryLabel}
-									{primaryLink.label !== 'GitHub' && <Icon name="link-square-02" size={16} />}
-								</a>
-							)}
-							{project.article && (
-								<a href={`/posts/${project.article}`} class="btn" data-astro-prefetch>
-									<Icon name="file-01" size={16} />
-									Read the write-up
-								</a>
-							)}
-							{secondaryLinks.map((link) => (
-								<a
-									href={link.href}
-									class="btn"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									<Icon name={link.label === 'GitHub' ? 'github-01' : 'link-02'} size={16} />
-									{link.label}
-								</a>
-							))}
-						</nav>
-					)
-				}
-			</header>
-
-			<div class="cover-wrap" data-enter style="--d:4">
-				<ProjectCover project={project} eager sizes="(min-width: 48rem) 48rem, 100vw" />
-			</div>
-
-			<div class="body" data-reveal>
-				{project.summary.map((paragraph) => <p>{paragraph}</p>)}
-
-				{
-					highlights && (
-						<dl class="stats">
-							{highlights.map((stat) => (
-								<div class="stat">
-									<dt>{stat.label}</dt>
-									<dd>{stat.value}</dd>
-								</div>
-							))}
-						</dl>
-					)
-				}
-			</div>
-
-			<div class="stack-used" data-reveal>
-				<h2 class="section-title">Stack</h2>
-				<TechStack stack={project.stack} size="lg" class="stack-icons" />
-			</div>
-
-			{
-				Boolean(project.monitors?.length) && (
-					<div class="uptime-block" data-reveal>
-						<Uptime project={project.slug} />
+			<main>
+				<header class="head">
+					<div class="head__row">
+						<h1 class="title">{project.title}</h1>
+						<StatusBadge status={project.status} />
 					</div>
-				)
-			}
+					<p class="tagline">{project.tagline}</p>
+					<p class="role">
+						{project.role}
+						{project.period && ` · ${project.period}`}
+					</p>
 
-			{
-				others.length > 0 && (
-					<nav class="more" aria-label="Other projects" data-reveal>
-						<h2 class="section-title more__title">More work</h2>
-						<ul class="more__list">
-							{others.map((other) => (
-								<li class="more__item">
-									<ProjectCard project={other} />
-								</li>
-							))}
-						</ul>
-					</nav>
-				)
-			}
+					{
+						hasLinks && (
+							<nav class="links" aria-label="Project links">
+								{primaryLink && (
+									<a
+										href={primaryLink.href}
+										class="btn btn--primary"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{primaryLink.label === 'GitHub' ? (
+											<Icon name="github-01" size={16} />
+										) : null}
+										{primaryLabel}
+										{primaryLink.label !== 'GitHub' && <Icon name="link-square-02" size={16} />}
+									</a>
+								)}
+								{project.article && (
+									<a href={`/posts/${project.article}`} class="btn" data-astro-prefetch>
+										<Icon name="file-01" size={16} />
+										Read the write-up
+									</a>
+								)}
+								{secondaryLinks.map((link) => (
+									<a
+										href={link.href}
+										class="btn"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										<Icon name={link.label === 'GitHub' ? 'github-01' : 'link-02'} size={16} />
+										{link.label}
+									</a>
+								))}
+							</nav>
+						)
+					}
+				</header>
+
+				{
+					project.cover && (
+						<img
+							src={project.cover}
+							alt={project.coverAlt ?? `${project.title} screenshot`}
+							class="cover"
+							width="1600"
+							height="1000"
+							decoding="async"
+						/>
+					)
+				}
+
+				<section class="band" aria-labelledby="about-heading">
+					<h2 class="band__label" id="about-heading">About</h2>
+					<div class="text">
+						{project.summary.map((paragraph) => <p>{paragraph}</p>)}
+					</div>
+					{
+						project.highlights && (
+							<dl class="stats">
+								{project.highlights.map((stat) => (
+									<div class="stat">
+										<dt>{stat.label}</dt>
+										<dd>{stat.value}</dd>
+									</div>
+								))}
+							</dl>
+						)
+					}
+				</section>
+
+				<section class="band" aria-labelledby="stack-heading">
+					<h2 class="band__label" id="stack-heading">Stack</h2>
+					<div class="block">
+						<TechStack stack={project.stack} size="lg" />
+					</div>
+				</section>
+
+				{
+					Boolean(project.monitors?.length) && (
+						<section class="band" aria-labelledby="uptime-heading">
+							<h2 class="band__label" id="uptime-heading">Uptime</h2>
+							<div class="block">
+								<Uptime project={project.slug} />
+							</div>
+						</section>
+					)
+				}
+
+				<section class="band" aria-labelledby="more-heading">
+					<h2 class="band__label" id="more-heading">More work</h2>
+					<WorkGrid projects={others} />
+				</section>
+			</main>
+
+			<Footer />
 		</div>
 	</div>
-
-	<Footer width="48rem" />
 </Layout>
 
 <style>
-	.page {
-		min-height: 100vh;
-		padding: 2.5rem 1.5rem 5rem;
+	.head {
+		padding: 1.5rem var(--pad) 1.75rem;
 	}
 
-	.inner {
-		width: 100%;
-		max-width: 48rem;
-		margin: 0 auto;
-	}
-
-	.title-row {
+	.head__row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.65rem;
+		gap: 0.75rem 1.5rem;
 	}
 
-
-	.subline {
-		margin-top: 0.6rem;
-		font-size: 0.875rem;
-		color: var(--fg-dim);
+	.title {
+		font-size: clamp(2rem, 5vw, 2.75rem);
+		font-weight: 600;
+		letter-spacing: -0.04em;
+		line-height: 1.08;
+		color: var(--fg);
 	}
 
 	.tagline {
-		margin-top: 0.5rem;
+		margin-top: 0.875rem;
+		max-width: 36rem;
 		font-size: 1.0625rem;
 		line-height: 1.6;
 		color: var(--fg-muted);
-		max-width: 36rem;
 	}
 
-	.cover-wrap {
-		margin-top: 2.5rem;
+	.role {
+		margin-top: 0.375rem;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: var(--fg-dim);
 	}
 
 	.links {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-		margin-top: 1.75rem;
+		margin-top: 1.5rem;
 	}
 
-	.body {
-		margin-top: 2.5rem;
-		display: flex;
-		flex-direction: column;
+	.cover {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+		border-top: 1px solid var(--line);
+	}
+
+	.text {
+		display: grid;
 		gap: 1.25rem;
+		padding: 1.5rem var(--pad) 1.75rem;
 	}
 
-	.body p {
+	.text p {
 		font-size: 1.0625rem;
 		line-height: 1.75;
 		color: var(--fg-muted);
 	}
 
 	.stats {
-		margin: 1.5rem 0 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-		row-gap: 1.5rem;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		margin: 0;
+		border-top: 1px solid var(--line);
 	}
 
-	/* dt stays first for screen readers; the number is shown on top. */
 	.stat {
 		display: flex;
 		flex-direction: column-reverse;
 		justify-content: flex-end;
-		gap: 0.45rem;
-		padding-right: 1.25rem;
+		gap: 0.5rem;
+		padding: 1.375rem var(--pad);
+	}
+
+	.stat + .stat {
+		border-left: 1px solid var(--line);
 	}
 
 	.stat dd {
 		margin: 0;
-		font-size: clamp(1.75rem, 4vw, 2.25rem);
+		font-size: 2rem;
 		font-weight: 600;
 		letter-spacing: -0.04em;
-		color: var(--fg);
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
+		color: var(--fg);
 	}
 
 	.stat dt {
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		line-height: 1.45;
 		color: var(--fg-muted);
 		text-wrap: balance;
 	}
 
-	@media (max-width: 560px) {
+	.block {
+		padding: 1.5rem var(--pad) 1.75rem;
+	}
+
+	@media (max-width: 640px) {
 		.stats {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-flow: row;
 		}
-	}
 
-	.stack-used {
-		margin-top: 3.5rem;
-	}
-
-	.stack-used :global(.stack-icons) {
-		margin-top: 1rem;
-	}
-
-	.more {
-		margin-top: 4.5rem;
-	}
-
-	.more__title {
-		margin-bottom: 1.5rem;
-	}
-
-	.more__list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: 2.25rem 1.25rem;
-	}
-
-	@media (min-width: 640px) {
-		.more__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.stat {
+			flex-direction: row;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 1.5rem;
+			padding-block: 1rem;
 		}
-	}
 
-	.uptime-block {
-		margin-top: 2.5rem;
+		.stat + .stat {
+			border-top: 1px solid var(--line);
+			border-left: 0;
+		}
+
+		.stat dd {
+			flex-shrink: 0;
+			font-size: 1.5rem;
+		}
 	}
 </style>

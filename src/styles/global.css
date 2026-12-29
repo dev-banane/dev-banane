@@ -26,8 +26,6 @@
   --status-idle: var(--fg-dim);
 
   --shadow-lift: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
-  --shadow-frame: 0 12px 32px -10px rgba(0, 0, 0, 0.7);
-  --cover-bg: #141417;
   --glass-bg: #1b1b1f;
   --glass-bg-hover: #27272c;
   --glass-shadow: none;
@@ -69,8 +67,6 @@
   --status-down: #dc2626;
 
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.18);
-  --shadow-frame: 0 12px 32px -12px rgba(0, 0, 0, 0.22);
-  --cover-bg: #eff2f2;
   --accent: #1f5a5c;
   --accent-hover: #14181a;
   --glass-bg: #eff2f2;
@@ -225,18 +221,6 @@
 
   .btn--sm.btn--icon {
     width: 2rem;
-  }
-
-  .section-head {
-    margin-bottom: 1.25rem;
-  }
-
-  .section-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
-    color: var(--fg);
   }
 
   .frame {

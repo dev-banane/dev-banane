@@ -2,17 +2,11 @@
 import Icon from './Icon.astro'
 import { socials, sourceUrl } from '../data/site'
 
-interface Props {
-	width?: string
-	framed?: boolean
-}
-
-const { width = '48rem', framed = false } = Astro.props
 const year = new Date().getFullYear()
 ---
 
-<footer class:list={['footer', framed && 'footer--framed band']}>
-	<div class="footer__inner" style={`--footer-width:${width}`}>
+<footer class="band">
+	<div class="footer__inner">
 		<span class="footer__copy">© {year} Jakob Pütz</span>
 
 		<nav class="footer__nav" aria-label="Footer">
@@ -44,31 +38,13 @@ const year = new Date().getFullYear()
 </footer>
 
 <style>
-	.footer {
-		padding: 0 1.5rem 2.5rem;
-	}
-
 	.footer__inner {
-		width: 100%;
-		max-width: var(--footer-width);
-		margin: 0 auto;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border);
+		padding: 1rem var(--pad);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1.5rem;
 		white-space: nowrap;
-	}
-
-	.footer--framed {
-		padding: 0;
-	}
-
-	.footer--framed .footer__inner {
-		max-width: none;
-		padding: 1rem var(--pad);
-		border-top: 0;
 	}
 
 	.footer__copy {

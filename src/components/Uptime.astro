@@ -16,7 +16,6 @@ const cells = Array.from({ length: HISTORY_DAYS }, (_, i) => i)
 	rows.length > 0 && (
 		<section class="uptime" data-endpoint={project ?? ''}>
 			<div class="uptime__head">
-				{project && <h2 class="section-title">Uptime</h2>}
 				<p class:list={['uptime__status', !project && 'uptime__status--lead']} data-overall>
 					Checking…
 				</p>
