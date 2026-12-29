@@ -1,0 +1,114 @@
+---
+export const prerender = false
+
+import Icon from '../components/Icon.astro'
+import Layout from '../layouts/Layout.astro'
+import Landscape from '../components/Landscape.astro'
+import TopBar from '../components/TopBar.astro'
+import Footer from '../components/Footer.astro'
+
+const places = [
+	{ href: '/#work', title: 'Work', text: 'The projects I build and the ones I help with.' },
+	{ href: '/posts', title: 'Writing', text: 'Posts about what I learned along the way.' },
+	{ href: '/uptime', title: 'Uptime', text: 'Whether my services are running right now.' },
+]
+---
+
+<Layout
+	title="Page not found · Jakob Pütz"
+	description="There is no page at this address."
+	canonical="https://devjakob.com/"
+	noindex
+>
+	<div class="frame">
+		<div class="frame__col">
+			<Landscape size="full" text="404" />
+			<TopBar label="Home" />
+
+			<main class="band">
+				<h1 class="band__label">Page not found</h1>
+				<p class="text">
+					There is nothing at <span class="path">{Astro.url.pathname}</span>. The link may be old, or
+					the address has a typo.
+				</p>
+				<ul class="places">
+					{
+						places.map((place) => (
+							<li>
+								<a href={place.href} class="place" data-astro-prefetch>
+									<span>
+										<span class="place__title">{place.title}</span>
+										<span class="place__text">{place.text}</span>
+									</span>
+									<Icon name="arrow-right-01" size={16} />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.text {
+		padding: 1.5rem var(--pad);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		color: var(--fg-muted);
+	}
+
+	.path {
+		color: var(--fg);
+		overflow-wrap: anywhere;
+	}
+
+	.places {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.place {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1rem var(--pad);
+		border-top: 1px solid var(--line);
+		color: var(--fg-dim);
+		transition:
+			color var(--dur-fast) var(--ease-out),
+			background-color var(--dur-fast) var(--ease-out);
+	}
+
+	.place:hover,
+	.place:focus-visible {
+		color: var(--fg);
+		background-color: var(--cell-hover);
+	}
+
+	.place:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.place__title,
+	.place__text {
+		display: block;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	.place__title {
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--fg);
+	}
+
+	.place__text {
+		color: var(--fg-muted);
+	}
+</style>

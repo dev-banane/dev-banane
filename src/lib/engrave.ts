@@ -16,6 +16,7 @@ export function mountEngraving(host: HTMLElement) {
 	const [focusX, focusY] = (host.dataset.focus ?? '0.5,0.5').split(',').map(Number)
 	const water = (host.dataset.water ?? '').split(',').map(Number)
 	const fade = Number(host.dataset.fade ?? 0.3)
+	const text = host.dataset.text ?? ''
 	const still = window.matchMedia('(prefers-reduced-motion: reduce)')
 	const root = document.documentElement
 
@@ -78,12 +79,40 @@ export function mountEngraving(host: HTMLElement) {
 			const tone = Math.min(1, Math.max(0, (tones[i] - low) / (high - low || 1)))
 			tones[i] = layer.theme === 'light' ? 1 - tone : tone
 		}
+		if (text) reflect(tones, letter(tones))
 		layer.tones = tones
 
 		layer.canvas.width = Math.round(width * dpr)
 		layer.canvas.height = Math.round(height * dpr)
 		paint(layer)
 		layer.canvas.dataset.ready = ''
+	}
+
+	function letter(tones: Float32Array) {
+		const horizon = Math.round(region.y0)
+		const scratch = document.createElement('canvas')
+		scratch.width = cols
+		scratch.height = rows
+		const ctx = scratch.getContext('2d', { willReadFrequently: true })!
+		const size = Math.min(width * 0.45, horizon * PITCH * 1.05)
+		ctx.scale(1 / STEP, 1 / PITCH)
+		ctx.font = `600 ${size}px Geist, sans-serif`
+		ctx.textAlign = 'center'
+		ctx.fillText(text, width / 2, horizon * PITCH)
+		const rgba = ctx.getImageData(0, 0, cols, rows).data
+		for (let i = 0; i < tones.length; i++) {
+			const ink = rgba[i * 4 + 3] / 255
+			tones[i] = tones[i] * 0.45 * (1 - ink) + ink
+		}
+		return horizon
+	}
+
+	function reflect(tones: Float32Array, horizon: number) {
+		for (let y = horizon; y < rows; y++) {
+			const from = Math.max(0, 2 * horizon - 1 - y) * cols
+			for (let x = 0; x < cols; x++) tones[y * cols + x] = tones[from + x] * 0.6
+		}
+		region = { x0: 0, x1: cols, y0: horizon, y1: rows }
 	}
 
 	function trace(ctx: CanvasRenderingContext2D, halves: Float32Array, y: number) {
@@ -168,8 +197,7 @@ export function mountEngraving(host: HTMLElement) {
 	}
 
 	for (const layer of layers) {
-		layer.image
-			.decode()
+		Promise.all([layer.image.decode(), text && document.fonts.load('600 100px Geist', text)])
 			.then(() => alive && measure(layer))
 			.catch(() => {})
 	}

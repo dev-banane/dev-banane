@@ -1,10 +1,11 @@
 ---
 interface Props {
 	scene?: 'beach' | 'evening' | 'coast'
-	size?: 'tall' | 'short'
+	size?: 'tall' | 'short' | 'full'
+	text?: string
 }
 
-const { scene = 'beach', size = 'tall' } = Astro.props
+const { scene = 'beach', size = 'tall', text } = Astro.props
 
 const scenes = {
 	beach: {
@@ -35,6 +36,7 @@ const { focus, water, dark, light } = scenes[scene]
 	data-landscape
 	data-focus={focus}
 	data-water={water}
+	data-text={text}
 	data-fade={size === 'tall' ? 0.22 : 0.35}
 	aria-hidden="true"
 >
@@ -57,6 +59,10 @@ const { focus, water, dark, light } = scenes[scene]
 
 	.landscape--short {
 		height: clamp(11rem, 30vh, 17rem);
+	}
+
+	.landscape--full {
+		height: clamp(16rem, 46vh, 30rem);
 	}
 
 	canvas {
