@@ -4,6 +4,7 @@ type Layer = {
 	inks: [string, string]
 	image: HTMLImageElement
 	tones: Float32Array
+	mask: Float32Array
 }
 
 const PITCH = 6
@@ -17,6 +18,8 @@ export function mountEngraving(host: HTMLElement) {
 	const water = (host.dataset.water ?? '').split(',').map(Number)
 	const fade = Number(host.dataset.fade ?? 0.3)
 	const text = host.dataset.text ?? ''
+	const floor = Number(host.dataset.floor ?? 0)
+	const moves = Boolean(text) || water[3] > water[1]
 	const still = window.matchMedia('(prefers-reduced-motion: reduce)')
 	const root = document.documentElement
 
@@ -29,6 +32,7 @@ export function mountEngraving(host: HTMLElement) {
 			theme: canvas.dataset.theme!,
 			inks: canvas.dataset.inks!.split(',') as [string, string],
 			tones: new Float32Array(),
+			mask: new Float32Array(),
 		}
 	})
 
@@ -69,18 +73,21 @@ export function mountEngraving(host: HTMLElement) {
 		ctx.drawImage(layer.image, x / STEP, y / PITCH, w / STEP, h / PITCH)
 		const rgba = ctx.getImageData(0, 0, cols, rows).data
 		const tones = new Float32Array(cols * rows)
+		const mask = new Float32Array(cols * rows)
 		for (let i = 0; i < tones.length; i++) {
 			tones[i] = rgba[i * 4] * 0.3 + rgba[i * 4 + 1] * 0.59 + rgba[i * 4 + 2] * 0.11
+			mask[i] = rgba[i * 4 + 3] / 255
 		}
 		const sorted = tones.slice().sort()
 		const low = sorted[Math.floor(sorted.length * 0.02)]
 		const high = sorted[Math.floor(sorted.length * 0.98)]
 		for (let i = 0; i < tones.length; i++) {
 			const tone = Math.min(1, Math.max(0, (tones[i] - low) / (high - low || 1)))
-			tones[i] = layer.theme === 'light' ? 1 - tone : tone
+			tones[i] = layer.theme === 'light' ? 1 - tone * (1 - floor) : tone
 		}
 		if (text) reflect(tones, letter(tones))
 		layer.tones = tones
+		layer.mask = mask
 
 		layer.canvas.width = Math.round(width * dpr)
 		layer.canvas.height = Math.round(height * dpr)
@@ -133,7 +140,7 @@ export function mountEngraving(host: HTMLElement) {
 	}
 
 	function paint(layer: Layer) {
-		const { tones, inks } = layer
+		const { tones, mask, inks } = layer
 		if (!tones.length) return
 		const ctx = layer.canvas.getContext('2d')!
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -163,7 +170,7 @@ export function mountEngraving(host: HTMLElement) {
 						: light
 							? tone * 1.35
 							: 0.1 + tone * 1.2
-					halves[x] = Math.min(1, cover) * MAX_HALF * keep
+					halves[x] = Math.min(1, cover) * MAX_HALF * keep * mask[y * cols + x]
 				}
 				trace(ctx, halves, (y + 0.5) * PITCH)
 			}
@@ -193,7 +200,7 @@ export function mountEngraving(host: HTMLElement) {
 
 	function update() {
 		cancelAnimationFrame(frame)
-		if (alive && visible && !still.matches) frame = requestAnimationFrame(tick)
+		if (alive && visible && moves && !still.matches) frame = requestAnimationFrame(tick)
 	}
 
 	for (const layer of layers) {

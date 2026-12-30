@@ -1,6 +1,6 @@
 ---
 interface Props {
-	scene?: 'beach' | 'evening' | 'coast'
+	scene?: 'beach' | 'earth' | 'evening' | 'coast'
 	size?: 'tall' | 'short' | 'full'
 	text?: string
 }
@@ -13,6 +13,12 @@ const scenes = {
 		water: '0,0.56,0.46,0.9',
 		dark: { src: 'beach-sunset', inks: '#c2603f,#ffd9a0' },
 		light: { src: 'beach-midday', inks: '#6fb3b0,#1f5a5c' },
+	},
+	earth: {
+		focus: '0.5,0.47',
+		water: '0,0,0,0',
+		dark: { src: 'earth', inks: '#2f6fb5,#e4f1ff' },
+		light: { src: 'earth', inks: '#7fb0e0,#1d4777' },
 	},
 	evening: {
 		focus: '0.45,0.47',
@@ -37,6 +43,7 @@ const { focus, water, dark, light } = scenes[scene]
 	data-focus={focus}
 	data-water={water}
 	data-text={text}
+	data-floor={scene === 'earth' ? 0.15 : undefined}
 	data-fade={size === 'tall' ? 0.22 : 0.35}
 	aria-hidden="true"
 >

@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro'
 import Layout from '../layouts/Layout.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import WorkShowcase from '../components/WorkShowcase.astro'
-import EarthHero from '../components/EarthHero.astro'
+import Landscape from '../components/Landscape.astro'
 import Footer from '../components/Footer.astro'
 import { socials, experience, CHAT_ENABLED } from '../data/site'
 import { featuredProjects } from '../data/projects'
@@ -46,7 +46,7 @@ function formatDate(iso: string) {
 >
 	<div class="frame frame--earth">
 		<div class="frame__col">
-			<EarthHero />
+			<Landscape scene="earth" />
 
 			<main>
 				<section class="intro" aria-labelledby="name">
