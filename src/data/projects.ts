@@ -83,7 +83,7 @@ export const projects: Project[] = [
     status: 'In development',
     stack: ['Go', 'TypeScript', 'React', 'Vite', 'Postgres', 'Docker', 'IMAP / SMTP'],
     cover: '/assets/work/weavay.webp',
-    coverAlt: 'The Weavay home page with the inbox demo',
+    coverAlt: 'The Weavay home page with a row of glass envelopes',
     links: [{ label: 'weavay.hpbug.com', href: 'https://weavay.hpbug.com' }],
     monitors: [{ slug: 'weavay', label: 'weavay.hpbug.com', url: 'https://weavay.hpbug.com' }],
     featured: true,
