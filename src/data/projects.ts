@@ -46,7 +46,7 @@ export const projects: Project[] = [
       { label: 'Per frame for the open sea, RTX 3060', value: '3.2 ms' },
     ],
     cover: '/assets/work/kclouds-kwater.webp',
-    coverAlt: 'Left, a plane above KClouds clouds in Kerbal Space Program. Right, a sunset over the sea drawn by KWater',
+    coverAlt: 'Sun breaking through KClouds clouds over a sea drawn by KWater in Kerbal Space Program',
     featured: true,
   },
   {
