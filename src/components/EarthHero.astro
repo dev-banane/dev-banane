@@ -1,0 +1,32 @@
+<div class="earth">
+	<img
+		src="/assets/scenes/earth.webp"
+		alt="Earth from orbit with a storm over Japan"
+		width="1600"
+		height="900"
+		fetchpriority="high"
+	/>
+</div>
+
+<style>
+	.earth {
+		height: clamp(12rem, 38vh, 21rem);
+		overflow: hidden;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 42%;
+		mask-image: linear-gradient(
+			#000 55%,
+			rgb(0 0 0 / 0.93) 64%,
+			rgb(0 0 0 / 0.74) 73%,
+			rgb(0 0 0 / 0.42) 84%,
+			rgb(0 0 0 / 0.13) 94%,
+			transparent
+		);
+	}
+</style>

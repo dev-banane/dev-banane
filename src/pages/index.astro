@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro'
 import Layout from '../layouts/Layout.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import WorkShowcase from '../components/WorkShowcase.astro'
-import Landscape from '../components/Landscape.astro'
+import EarthHero from '../components/EarthHero.astro'
 import Footer from '../components/Footer.astro'
 import { socials, experience, CHAT_ENABLED } from '../data/site'
 import { featuredProjects } from '../data/projects'
@@ -44,9 +44,9 @@ function formatDate(iso: string) {
 	description="Jakob Pütz (Jakob Puetz, devjakob), 17-year-old full-stack developer from Aachen, Germany. Working on Weavay and experMINT, previously created PFControl. TypeScript, React, Next.js, Postgres, Cloudflare."
 	schema={workSchema}
 >
-	<div class="frame">
+	<div class="frame frame--earth">
 		<div class="frame__col">
-			<Landscape />
+			<EarthHero />
 
 			<main>
 				<section class="intro" aria-labelledby="name">

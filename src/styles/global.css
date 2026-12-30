@@ -240,6 +240,14 @@
     --tint: #6fb3b0;
   }
 
+  .frame--earth {
+    --tint: #2f6fb5;
+  }
+
+  [data-theme="light"] .frame--earth {
+    --tint: #7fb0e0;
+  }
+
   .frame--coast {
     --tint: #c4566a;
   }
